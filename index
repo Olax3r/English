@@ -1,0 +1,2365 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="TENSE.ARCH" />
+  <meta name="application-name" content="TENSE.ARCH" />
+  <meta name="theme-color" id="theme-color-meta" content="#FFFFFF" />
+  <title>TENSE.ARCH — Matura Rozszerzona (12 Czasów)</title>
+
+  <!-- Google Fonts: Nunito & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Nunito', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+          colors: {
+            duoBg: '#FFFFFF',
+            duoBgSoft: '#F7F7F7',
+            duoBorder: '#E5E5E5',
+            duoText: '#3C3C3C',
+            duoSub: '#777777',
+            duoDarkBg: '#131F24',
+            duoDarkCard: '#1B2B34',
+            duoDarkBorder: '#37464F',
+            duoDarkSub: '#AFAFAF',
+            feather: '#58CC02',
+            featherDark: '#46A302',
+            macaw: '#1CB0F6',
+            macawDark: '#1899D6',
+            beetle: '#CE82FF',
+            beetleDark: '#A568CC',
+            fox: '#FF9600',
+            foxDark: '#E58000',
+            bee: '#FFC800',
+            beeDark: '#E5A400',
+            cardinal: '#FF4B4B',
+            cardinalDark: '#EA2B2B',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --sat: env(safe-area-inset-top, 0px);
+      --sab: env(safe-area-inset-bottom, 0px);
+    }
+
+    html, body {
+      overscroll-behavior-y: none;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      -webkit-font-smoothing: antialiased;
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .pt-safe { padding-top: max(0.65rem, var(--sat)); }
+    .pb-safe { padding-bottom: max(0.5rem, var(--sab)); }
+    .pb-nav-safe { padding-bottom: calc(6rem + var(--sab)); }
+
+    /* Zapobieganie auto-zoomowi na iOS */
+    input[type="text"], textarea, select {
+      font-size: 16px !important;
+    }
+
+    /* ==================== DUOLINGO TACTILE 3D BUTTONS & CARDS ==================== */
+    .duo-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 16px;
+      border-width: 2px;
+      border-style: solid;
+      border-bottom-width: 4px;
+      transition: transform 0.08s ease, border-bottom-width 0.08s ease, background-color 0.15s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+      min-height: 48px;
+    }
+    .duo-btn:hover:not(:disabled) {
+      filter: brightness(1.04);
+    }
+    .duo-btn:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .duo-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      filter: grayscale(0.4);
+    }
+
+    .duo-btn-green {
+      background-color: #58CC02;
+      border-color: #58CC02;
+      border-bottom-color: #46A302;
+      color: #FFFFFF;
+    }
+    .duo-btn-blue {
+      background-color: #1CB0F6;
+      border-color: #1CB0F6;
+      border-bottom-color: #1899D6;
+      color: #FFFFFF;
+    }
+    .duo-btn-purple {
+      background-color: #CE82FF;
+      border-color: #CE82FF;
+      border-bottom-color: #A568CC;
+      color: #FFFFFF;
+    }
+    .duo-btn-orange {
+      background-color: #FF9600;
+      border-color: #FF9600;
+      border-bottom-color: #E58000;
+      color: #FFFFFF;
+    }
+    .duo-btn-red {
+      background-color: #FF4B4B;
+      border-color: #FF4B4B;
+      border-bottom-color: #EA2B2B;
+      color: #FFFFFF;
+    }
+    .duo-btn-ghost {
+      background-color: #FFFFFF;
+      border-color: #E5E5E5;
+      border-bottom-color: #D4D4D4;
+      color: #3C3C3C;
+    }
+    .dark .duo-btn-ghost {
+      background-color: #1B2B34;
+      border-color: #37464F;
+      border-bottom-color: #26333B;
+      color: #FFFFFF;
+    }
+
+    /* 3D Tactile Card */
+    .duo-card {
+      background-color: #FFFFFF;
+      border: 2px solid #E5E5E5;
+      border-bottom-width: 4px;
+      border-radius: 20px;
+      transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .dark .duo-card {
+      background-color: #1B2B34;
+      border-color: #37464F;
+    }
+    .duo-card-interactive {
+      cursor: pointer;
+    }
+    .duo-card-interactive:hover {
+      border-color: #1CB0F6;
+    }
+    .duo-card-interactive:active {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+
+    /* Option Card (Multiple Choice) */
+    .duo-opt {
+      background-color: #FFFFFF;
+      border: 2px solid #E5E5E5;
+      border-bottom-width: 4px;
+      border-radius: 16px;
+      transition: all 0.1s ease;
+      cursor: pointer;
+    }
+    .dark .duo-opt {
+      background-color: #1B2B34;
+      border-color: #37464F;
+    }
+    .duo-opt:hover:not(:disabled) {
+      background-color: #F7F7F7;
+    }
+    .dark .duo-opt:hover:not(:disabled) {
+      background-color: #20333D;
+    }
+    .duo-opt:active:not(:disabled) {
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+    }
+    .duo-opt-selected {
+      background-color: #DDF4FF !important;
+      border-color: #1CB0F6 !important;
+      border-bottom-color: #1899D6 !important;
+      color: #1899D6 !important;
+    }
+    .dark .duo-opt-selected {
+      background-color: rgba(28, 176, 246, 0.18) !important;
+      border-color: #1CB0F6 !important;
+      border-bottom-color: #1899D6 !important;
+      color: #49C0F8 !important;
+    }
+
+    /* Glossy Duolingo Progress Bar */
+    .duo-progress-track {
+      height: 16px;
+      border-radius: 9999px;
+      background-color: #E5E5E5;
+      overflow: hidden;
+      position: relative;
+    }
+    .dark .duo-progress-track {
+      background-color: #37464F;
+    }
+    .duo-progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      position: relative;
+      transition: width 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .duo-progress-fill::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 8px;
+      right: 8px;
+      height: 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    /* Sidebar active pill */
+    .duo-nav-active {
+      background-color: #DDF4FF;
+      border: 2px solid #84D8FF;
+      color: #1CB0F6;
+    }
+    .dark .duo-nav-active {
+      background-color: rgba(28, 176, 246, 0.15);
+      border: 2px solid #1CB0F6;
+      color: #49C0F8;
+    }
+
+    /* Ukrycie scrollbara */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Animacje */
+    @keyframes fadePop {
+      from { opacity: 0; transform: translateY(8px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-view {
+      animation: fadePop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes drawerUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .animate-drawer {
+      animation: drawerUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pulseDot {
+      0%, 100% { r: 7; opacity: 1; }
+      50% { r: 9.5; opacity: 0.75; }
+    }
+    .svg-pulse {
+      animation: pulseDot 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="bg-duoBg text-duoText dark:bg-duoDarkBg dark:text-white transition-colors duration-200">
+
+  <div id="app" class="min-h-screen flex flex-col lg:flex-row">
+
+    <!-- ==================== DESKTOP LEFT SIDEBAR (>= 1024px) ==================== -->
+    <aside class="hidden lg:flex sticky top-0 h-screen w-64 shrink-0 bg-white dark:bg-duoDarkBg border-r-2 border-duoBorder dark:border-duoDarkBorder flex-col p-4 z-30">
+      <!-- Logo -->
+      <div onclick="navigate('dashboard')" class="flex items-center gap-3 px-2 py-2 mb-5 cursor-pointer group">
+        <div class="w-11 h-11 rounded-2xl bg-feather border-2 border-feather border-b-4 border-b-featherDark flex items-center justify-center text-white font-black text-xl shadow-sm group-active:translate-y-0.5 transition">
+          T.
+        </div>
+        <div>
+          <div class="font-black text-xl tracking-tight text-feather leading-none">TENSE.ARCH</div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-duoSub dark:text-duoDarkSub mt-0.5">Matura B2+/C1</div>
+        </div>
+      </div>
+
+      <!-- Nav Items -->
+      <nav class="flex-1 space-y-1.5">
+        <button data-dnav="dashboard" onclick="navigate('dashboard')" class="dnav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-extrabold text-sm uppercase tracking-wide transition border-2 border-transparent">
+          <span class="text-xl">🏠</span> Ścieżka Nauki
+        </button>
+        <button data-dnav="compendium" onclick="navigate('compendium')" class="dnav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-extrabold text-sm uppercase tracking-wide transition border-2 border-transparent">
+          <span class="text-xl">📘</span> Kompendium
+        </button>
+        <button data-dnav="vs" onclick="navigate('vs')" class="dnav-item w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-extrabold text-sm uppercase tracking-wide transition border-2 border-transparent">
+          <span class="text-xl">⚡</span> Tryb VS
+        </button>
+        <button data-dnav="practice" onclick="navigate('practice')" class="dnav-item w-full flex items-center justify-between px-4 py-3 rounded-2xl font-extrabold text-sm uppercase tracking-wide transition border-2 border-transparent">
+          <span class="flex items-center gap-3.5"><span class="text-xl">🎯</span> Ćwiczenia</span>
+          <span class="text-[11px] px-2 py-0.5 rounded-lg bg-feather/15 text-featherDark dark:text-feather font-black">120</span>
+        </button>
+        <button data-dnav="exam" onclick="navigate('exam')" class="dnav-item w-full flex items-center justify-between px-4 py-3 rounded-2xl font-extrabold text-sm uppercase tracking-wide transition border-2 border-transparent">
+          <span class="flex items-center gap-3.5"><span class="text-xl">⏱️</span> Matura CKE</span>
+        </button>
+
+        <div class="pt-3 mt-3 border-t-2 border-duoBorder dark:border-duoDarkBorder">
+          <button onclick="startMistakesPractice()" class="w-full flex items-center justify-between px-4 py-3 rounded-2xl font-extrabold text-sm uppercase tracking-wide text-cardinal hover:bg-cardinal/10 transition">
+            <span class="flex items-center gap-3"><span class="text-xl">🩹</span> Bank Błędów</span>
+            <span id="desktop-mistakes-badge" class="min-w-[24px] h-6 px-1.5 rounded-full bg-cardinal text-white text-xs font-black flex items-center justify-center">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Bottom PWA button -->
+      <div class="pt-3 border-t-2 border-duoBorder dark:border-duoDarkBorder space-y-2">
+        <button onclick="openPwaModal()" class="duo-btn duo-btn-ghost w-full text-xs py-2.5">
+          📱 Na telefon / PWA
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== RIGHT COLUMN: TOP BAR + MAIN ==================== -->
+    <div class="flex-1 flex flex-col min-w-0">
+
+      <!-- STICKY TOP STATUS BAR -->
+      <header id="top-bar" class="sticky top-0 z-30 pt-safe pb-2.5 px-4 lg:px-8 bg-white/95 dark:bg-duoDarkBg/95 backdrop-blur-md border-b-2 border-duoBorder dark:border-duoDarkBorder">
+        <div class="max-w-5xl mx-auto flex items-center justify-between gap-2">
+          <!-- Mobile Logo -->
+          <div onclick="navigate('dashboard')" class="flex lg:hidden items-center gap-2 cursor-pointer">
+            <div class="w-9 h-9 rounded-xl bg-feather border-2 border-feather border-b-4 border-b-featherDark flex items-center justify-center text-white font-black text-base">
+              T.
+            </div>
+            <span class="font-black text-base tracking-tight text-feather hidden sm:inline">TENSE.ARCH</span>
+          </div>
+
+          <!-- Gamification Pills (Streak, XP, Readiness) -->
+          <div class="flex items-center gap-2 sm:gap-3">
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-duoBgSoft dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder" title="Seria dni">
+              <span class="text-sm sm:text-base">🔥</span>
+              <span id="stat-streak" class="font-black text-xs sm:text-sm text-fox">0</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-duoBgSoft dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder" title="Punkty XP">
+              <span class="text-sm sm:text-base">⚡</span>
+              <span id="stat-xp" class="font-black text-xs sm:text-sm text-beeDark dark:text-bee">0 XP</span>
+            </div>
+            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-duoBgSoft dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder" title="Gotowość maturalna">
+              <span class="text-sm sm:text-base">👑</span>
+              <span id="stat-readiness" class="font-black text-xs sm:text-sm text-feather">0%</span>
+            </div>
+          </div>
+
+          <!-- Action Controls: Sound, Theme, PWA -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <button onclick="toggleSound()" id="sound-btn" class="w-10 h-10 rounded-xl bg-duoBgSoft dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder flex items-center justify-center text-base hover:border-macaw transition" title="Dźwięki Wł./Wył.">
+              🔊
+            </button>
+            <button onclick="toggleTheme()" id="theme-btn" class="w-10 h-10 rounded-xl bg-duoBgSoft dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder flex items-center justify-center text-base hover:border-macaw transition" title="Przełącz tryb Jasny/Ciemny">
+              🌙
+            </button>
+            <button onclick="openPwaModal()" class="lg:hidden w-10 h-10 rounded-xl bg-duoBgSoft dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder flex items-center justify-center text-base hover:border-feather transition" title="Na telefon / PWA">
+              📱
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <!-- MAIN CONTENT -->
+      <main id="main-content" class="flex-1 w-full max-w-5xl mx-auto px-4 pt-5 pb-nav-safe lg:px-8 lg:py-8">
+        <!-- Renderowane dynamicznie -->
+      </main>
+    </div>
+
+    <!-- ==================== MOBILE BOTTOM TAB BAR (< 1024px) ==================== -->
+    <nav id="mobile-bottom-nav" class="lg:hidden fixed bottom-0 left-0 right-0 z-30 bg-white/95 dark:bg-duoDarkBg/95 backdrop-blur-xl border-t-2 border-duoBorder dark:border-duoDarkBorder pb-safe px-2">
+      <div class="grid grid-cols-5 gap-1 pt-1.5 max-w-lg mx-auto">
+        <button data-mnav="dashboard" onclick="navigate('dashboard')" class="mnav-item flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-xl leading-none mb-1">🏠</span>
+          <span class="text-[10px] font-extrabold uppercase">Start</span>
+        </button>
+        <button data-mnav="compendium" onclick="navigate('compendium')" class="mnav-item flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-xl leading-none mb-1">📘</span>
+          <span class="text-[10px] font-extrabold uppercase">Czasy</span>
+        </button>
+        <button data-mnav="vs" onclick="navigate('vs')" class="mnav-item flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-xl leading-none mb-1">⚡</span>
+          <span class="text-[10px] font-extrabold uppercase">VS</span>
+        </button>
+        <button data-mnav="practice" onclick="navigate('practice')" class="mnav-item relative flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <div class="relative">
+            <span class="text-xl leading-none mb-1 block">🎯</span>
+            <span id="mobile-mistakes-badge" class="hidden absolute -top-1.5 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-cardinal text-white text-[10px] font-black flex items-center justify-center">0</span>
+          </div>
+          <span class="text-[10px] font-extrabold uppercase">Ćwicz</span>
+        </button>
+        <button data-mnav="exam" onclick="navigate('exam')" class="mnav-item flex flex-col items-center justify-center py-1.5 rounded-xl transition">
+          <span class="text-xl leading-none mb-1">⏱️</span>
+          <span class="text-[10px] font-extrabold uppercase">Matura</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== DUOLINGO SLIDE-UP FEEDBACK DRAWER ==================== -->
+  <div id="feedback-drawer" class="fixed bottom-0 left-0 right-0 z-50 hidden border-t-2 pb-safe animate-drawer">
+    <div id="feedback-drawer-inner" class="max-w-3xl mx-auto px-4 py-4 sm:py-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Wypełniane dynamicznie -->
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: NA TELEFON / PWA & BACKUP ==================== -->
+  <div id="pwa-modal" class="fixed inset-0 z-50 hidden items-end md:items-center justify-center bg-black/70 backdrop-blur-sm">
+    <div class="w-full md:max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-duoDarkCard border-t-2 md:border-2 border-duoBorder dark:border-duoDarkBorder rounded-t-3xl md:rounded-3xl p-6 pb-safe shadow-2xl animate-drawer">
+      <div class="w-12 h-1.5 bg-duoBorder dark:bg-duoDarkBorder rounded-full mx-auto mb-4 md:hidden"></div>
+      <div class="flex items-start justify-between gap-3 mb-4">
+        <div>
+          <div id="pwa-status-badge" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase px-2.5 py-1 rounded-lg bg-duoBgSoft dark:bg-duoDarkBg text-duoSub dark:text-duoDarkSub mb-2"></div>
+          <h3 class="font-black text-2xl">Zainstaluj na telefonie</h3>
+        </div>
+        <button onclick="closePwaModal()" class="w-10 h-10 rounded-xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder font-black text-duoSub">✕</button>
+      </div>
+
+      <!-- Przyciski pobierania -->
+      <div class="space-y-3 mb-5">
+        <button onclick="downloadStandaloneHtml()" class="duo-btn duo-btn-green w-full text-sm">
+          ⬇️ Pobierz plik index.html
+        </button>
+        <button onclick="downloadIconPng()" class="duo-btn duo-btn-ghost w-full text-xs">
+          🖼️ Pobierz ikonkę PWA (512×512 PNG)
+        </button>
+      </div>
+
+      <!-- Instrukcja iOS / Android -->
+      <div class="rounded-2xl border-2 border-duoBorder dark:border-duoDarkBorder overflow-hidden mb-5">
+        <div class="grid grid-cols-2 bg-duoBgSoft dark:bg-duoDarkBg border-b-2 border-duoBorder dark:border-duoDarkBorder">
+          <button id="guide-tab-ios" onclick="switchGuideTab('ios')" class="py-3 text-xs font-black uppercase border-b-4 border-macaw text-macaw">iOS (Safari)</button>
+          <button id="guide-tab-android" onclick="switchGuideTab('android')" class="py-3 text-xs font-extrabold uppercase border-b-4 border-transparent text-duoSub">Android (Chrome)</button>
+        </div>
+        <div id="guide-content-ios" class="p-4 text-sm space-y-2 text-duoText dark:text-duoDarkSub">
+          <p><strong>1.</strong> Wrzuć pobrany plik <code class="font-mono text-macaw">index.html</code> na <strong>GitHub Pages</strong> lub <strong>Netlify Drop</strong>.</p>
+          <p><strong>2.</strong> Otwórz link w przeglądarce <strong>Safari</strong>.</p>
+          <p><strong>3.</strong> Stuknij ikonę <strong>Udostępnij</strong> → <strong>„Do ekranu początkowego”</strong> → <strong>Dodaj</strong>.</p>
+        </div>
+        <div id="guide-content-android" class="hidden p-4 text-sm space-y-2 text-duoText dark:text-duoDarkSub">
+          <p><strong>1.</strong> Wrzuć pobrany plik <code class="font-mono text-macaw">index.html</code> na <strong>GitHub Pages</strong> lub <strong>Netlify Drop</strong>.</p>
+          <p><strong>2.</strong> Otwórz link w przeglądarce <strong>Chrome</strong>.</p>
+          <p><strong>3.</strong> Menu <strong>⋮</strong> → <strong>„Dodaj do ekranu głównego”</strong> / <strong>„Zainstaluj aplikację”</strong>.</p>
+        </div>
+      </div>
+
+      <!-- Kopia zapasowa JSON + Reset -->
+      <div class="p-4 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder space-y-3">
+        <div class="text-xs font-black uppercase tracking-wider text-duoSub">Kopia zapasowa postępów (JSON)</div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="exportProgressJson()" class="duo-btn duo-btn-blue text-xs py-2">Kopiuj kod</button>
+          <button onclick="toggleImportBox()" class="duo-btn duo-btn-ghost text-xs py-2">Wklej / Przywróć</button>
+        </div>
+        <div id="import-box" class="hidden space-y-2 pt-1">
+          <textarea id="import-json-input" rows="3" placeholder="Wklej skopiowany kod JSON..." class="w-full p-3 rounded-xl bg-white dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder font-mono text-xs"></textarea>
+          <button onclick="importProgressJson()" class="duo-btn duo-btn-green w-full text-xs">Przywróć postępy</button>
+        </div>
+        <div class="pt-2 border-t-2 border-duoBorder dark:border-duoDarkBorder">
+          <button onclick="closePwaModal(); openResetModal();" class="w-full py-2 text-xs font-extrabold uppercase text-cardinal hover:underline">
+            Wyczyść wszystkie postępy
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESET POSTĘPÓW ==================== -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-end md:items-center justify-center bg-black/70 backdrop-blur-sm">
+    <div class="w-full md:max-w-md bg-white dark:bg-duoDarkCard border-t-2 md:border-2 border-duoBorder dark:border-duoDarkBorder rounded-t-3xl md:rounded-3xl p-6 pb-safe shadow-2xl animate-drawer">
+      <h3 class="font-black text-xl mb-2">Zresetować postępy?</h3>
+      <p class="text-sm text-duoSub dark:text-duoDarkSub mb-6">
+        Usunie to bezpowrotnie Twoje XP, serię dni, statystyki 12 czasów, historię egzaminów oraz Bank Błędów.
+      </p>
+      <div class="grid grid-cols-2 gap-3">
+        <button onclick="closeResetModal()" class="duo-btn duo-btn-ghost text-xs">Anuluj</button>
+        <button onclick="confirmResetProgress()" class="duo-btn duo-btn-red text-xs">Wyczyść</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2 px-5 py-3 rounded-2xl bg-duoText dark:bg-white text-white dark:text-duoDarkBg font-extrabold text-sm shadow-2xl">
+    <span id="toast-message"></span>
+  </div>
+
+<script>
+/* ============================================================================
+   1. WEB AUDIO API — SUBTELNE DŹWIĘKI W STYLU DUOLINGO
+   ============================================================================ */
+let audioCtx = null;
+
+function getAudioCtx() {
+  if (!audioCtx) {
+    const Ctx = window.AudioContext || window.webkitAudioContext;
+    if (Ctx) audioCtx = new Ctx();
+  }
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function playSound(type) {
+  if (!appState.sound) return;
+  try {
+    const ctx = getAudioCtx();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    if (type === 'correct') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(523.25, now);      // C5
+      osc.frequency.setValueAtTime(659.25, now + 0.08); // E5
+      osc.frequency.setValueAtTime(783.99, now + 0.16); // G5
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+      osc.start(now);
+      osc.stop(now + 0.36);
+    } else if (type === 'wrong') {
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(240, now);
+      osc.frequency.linearRampToValueAtTime(175, now + 0.22);
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+      osc.start(now);
+      osc.stop(now + 0.29);
+    } else if (type === 'tap') {
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(420, now);
+      gain.gain.setValueAtTime(0.04, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+  } catch (e) {}
+}
+
+/* ============================================================================
+   2. DYNAMICZNA IKONA PWA (CANVAS — STYL DUOLINGO) + MANIFEST
+   ============================================================================ */
+let generatedIcon180 = '';
+let generatedIcon512 = '';
+
+function drawAppIcon(size) {
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+
+  // Tło ciemniejsza zieleń (dolny 3D akcent)
+  ctx.fillStyle = '#46A302';
+  ctx.fillRect(0, 0, size, size);
+
+  // Główna zieleń Feather Green
+  ctx.fillStyle = '#58CC02';
+  ctx.fillRect(0, 0, size, size * 0.90);
+
+  // Delikatny połysk u góry
+  ctx.fillStyle = 'rgba(255,255,255,0.16)';
+  ctx.beginPath();
+  ctx.roundRect(size * 0.12, size * 0.09, size * 0.76, size * 0.14, size * 0.07);
+  ctx.fill();
+
+  // Wyrazisty biały symbol "T."
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `900 ${Math.round(size * 0.52)}px "Nunito", -apple-system, BlinkMacSystemFont, sans-serif`;
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+  ctx.fillText('T.', size * 0.52, size * 0.50);
+
+  return canvas.toDataURL('image/png');
+}
+
+function initPwaAssets() {
+  try {
+    generatedIcon180 = drawAppIcon(180);
+    generatedIcon512 = drawAppIcon(512);
+    document.querySelectorAll('link[data-pwa-dynamic="true"]').forEach(el => el.remove());
+
+    const appleIcon = document.createElement('link');
+    appleIcon.rel = 'apple-touch-icon';
+    appleIcon.sizes = '180x180';
+    appleIcon.href = generatedIcon180;
+    appleIcon.setAttribute('data-pwa-dynamic', 'true');
+    document.head.appendChild(appleIcon);
+
+    const favIcon = document.createElement('link');
+    favIcon.rel = 'icon';
+    favIcon.type = 'image/png';
+    favIcon.href = generatedIcon180;
+    favIcon.setAttribute('data-pwa-dynamic', 'true');
+    document.head.appendChild(favIcon);
+
+    const manifestObj = {
+      name: 'TENSE.ARCH — Matura Angielski',
+      short_name: 'TENSE.ARCH',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#FFFFFF',
+      theme_color: '#58CC02',
+      orientation: 'portrait-primary',
+      icons: [
+        { src: generatedIcon180, sizes: '180x180', type: 'image/png' },
+        { src: generatedIcon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+      ]
+    };
+    const blob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = URL.createObjectURL(blob);
+    manifestLink.setAttribute('data-pwa-dynamic', 'true');
+    document.head.appendChild(manifestLink);
+  } catch (e) {}
+}
+
+/* ============================================================================
+   3. BAZA WIEDZY: 12 CZASÓW ANGIELSKICH (POZIOM B2+/C1)
+   ============================================================================ */
+const TENSES = [
+  {
+    id: 'present_simple', name: 'Present Simple', group: 'Present', code: 'PR.S',
+    tagline: 'Fakty, nawyki, rozkłady jazdy i zdania czasowe',
+    formulas: {
+      pos: ['I/You/We/They + V1', 'He/She/It + V1 + -s/-es'],
+      neg: ["I/You/We/They + don't + V1", "He/She/It + doesn't + V1"],
+      q: ['Do + podmiot + V1?', 'Does + podmiot + V1 (bez -s!)?']
+    },
+    uses: [
+      { title: 'Nawyki, rutyna i prawdy ogólne', desc: 'Czynności powtarzalne oraz prawa natury.', en: 'She commutes to the city centre every weekday.', pl: 'Ona dojeżdża do centrum w każdy dzień roboczy.' },
+      { title: 'Rozkłady jazdy i harmonogramy (Przyszłość)', desc: 'Oficjalne grafiki, odloty, początek konferencji.', en: 'The conference commences at 9 a.m. sharp next Monday.', pl: 'Konferencja rozpoczyna się punktualnie o 9:00 w przyszły poniedziałek.' },
+      { title: 'Zdania czasowe i I tryb warunkowy (CKE)', desc: 'Po when, as soon as, until, before, unless — ZAKAZ "will".', en: 'I will notify you as soon as the parcel arrives.', pl: 'Powiadomię cię, jak tylko przesyłka dotrze.' }
+    ],
+    signals: ['always / usually / rarely / seldom', 'every day / on Mondays', 'as soon as / until / unless'],
+    proTip: 'CKE uwielbia długie podmioty sprawdzające końcówkę -s (np. "The impact of these policies remains unclear") oraz czasowniki statyczne (consist of, belong, own) bez -ing.'
+  },
+  {
+    id: 'present_continuous', name: 'Present Continuous', group: 'Present', code: 'PR.C',
+    tagline: 'Czynności w trakcie, sytuacje tymczasowe i bliskie plany',
+    formulas: {
+      pos: ['I + am + V-ing', 'He/She/It + is + V-ing', 'You/We/They + are + V-ing'],
+      neg: ["Podmiot + am not / isn't / aren't + V-ing"],
+      q: ['Am / Is / Are + podmiot + V-ing?']
+    },
+    uses: [
+      { title: 'Chwila obecna i sytuacje tymczasowe', desc: 'Dzieje się teraz lub przez ograniczony okres (np. ten miesiąc).', en: 'I am staying with my cousin while my flat is being renovated.', pl: 'Mieszkam tymczasowo u kuzyna, podczas gdy moje mieszkanie jest remontowane.' },
+      { title: 'Ustalone plany na przyszłość (Fixed Arrangements)', desc: 'Termin w kalendarzu, kupione bilety, umówione spotkanie.', en: 'We are meeting the legal advisor at 4 p.m. tomorrow.', pl: 'Spotykamy się jutro o 16:00 z radcą prawnym.' },
+      { title: 'Irytujące nawyki z "always / constantly / forever" (C1)', desc: 'Wyraża złość lub zniecierpliwienie mówiącego.', en: 'He is constantly interrupting me during presentations!', pl: 'On bez przerwy przerywa mi podczas prezentacji!' }
+    ],
+    signals: ['now / currently / at the moment', 'for the time being / these days', 'constantly / forever (irytacja)'],
+    proTip: 'Uważaj na zmianę znaczenia czasowników: "I think it is wrong" (opinia) vs "I am thinking of moving abroad" (rozważam); "He is selfish" (cecha) vs "He is being selfish today" (zachowuje się tak teraz).'
+  },
+  {
+    id: 'present_perfect', name: 'Present Perfect Simple', group: 'Present', code: 'PR.P',
+    tagline: 'Most między przeszłością a teraźniejszością, doświadczenia i skutki',
+    formulas: {
+      pos: ['I/You/We/They + have + V3', 'He/She/It + has + V3'],
+      neg: ["Podmiot + haven't / hasn't + V3"],
+      q: ['Have / Has + podmiot + V3?']
+    },
+    uses: [
+      { title: 'Skutek w teraźniejszości i niedawne wiadomości', desc: 'Nie podajemy KIEDY (brak daty z przeszłości), liczy się rezultat teraz.', en: 'Someone has tampered with the security system, so the alarm is malfunctioning.', pl: 'Ktoś manipulował przy systemie, więc alarm szwankuje.' },
+      { title: 'Doświadczenia i konstrukcja "It is the first time..."', desc: 'Z ever, never, before oraz po "This is the first/second/third time...".', en: 'This is the most thought-provoking exhibition I have ever attended.', pl: 'To najbardziej skłaniająca do refleksji wystawa, na jakiej kiedykolwiek byłem.' },
+      { title: 'Stany trwające do teraz (for / since) i czasowniki statyczne', desc: 'Z know, own, be, have od przeszłości do chwili obecnej.', en: 'They have owned this publishing house since 1998.', pl: 'Są właścicielami tego wydawnictwa od 1998 roku.' }
+    ],
+    signals: ['for (okres) / since (punkt startu)', 'just / already / yet / so far', 'ever / never / It is the first time'],
+    proTip: 'Transformacja numer 1 w CKE: "The last time I saw him was in May" = "I haven\'t seen him since May". Rozróżniaj "has been to" (był i wrócił) od "has gone to" (pojechał i nadal tam jest).'
+  },
+  {
+    id: 'present_perfect_continuous', name: 'Present Perfect Continuous', group: 'Present', code: 'PR.PC',
+    tagline: 'Ciągłość procesu od przeszłości do teraz i nacisk na czas trwania',
+    formulas: {
+      pos: ['Podmiot + have / has + been + V-ing'],
+      neg: ["Podmiot + haven't / hasn't + been + V-ing"],
+      q: ['Have / Has + podmiot + been + V-ing?']
+    },
+    uses: [
+      { title: 'Czynność rozpoczęta w przeszłości i trwająca nadal', desc: 'Podkreślamy sam proces oraz długość trwania (How long?).', en: 'Scientists have been investigating this phenomenon for over a decade.', pl: 'Naukowcy badają to zjawisko od ponad dekady.' },
+      { title: 'Niedawno przerwana czynność z widocznym skutkiem ubocznym', desc: 'Skutek wynika z samego procesu (zmęczenie, mokra ulica, brudne ręce).', en: 'Why are your hands covered in paint? Have you been redecorating the attic?', pl: 'Dlaczego masz ręce w farbie? Odnawiałeś strych?' }
+    ],
+    signals: ['for / since / How long...?', 'all day / all morning / lately', 'recently'],
+    proTip: 'Jeśli w zdaniu jest LICZBA ukończonych rzeczy ("written 3 essays") lub czasownik statyczny ("know") -> ZAWSZE Present Perfect Simple! Jeśli nacisk na proces i zmęczenie -> Continuous.'
+  },
+  {
+    id: 'past_simple', name: 'Past Simple', group: 'Past', code: 'PA.S',
+    tagline: 'Zakończone wydarzenia w konkretnym momencie przeszłości',
+    formulas: {
+      pos: ['Podmiot + V2 (-ed lub II kolumna)'],
+      neg: ["Podmiot + didn't + V1 (bezokolicznik!)"],
+      q: ['Did + podmiot + V1 (bezokolicznik!)?']
+    },
+    uses: [
+      { title: 'Zakończone czynności w określonym momencie przeszłości', desc: 'Zamknięte ramy czasowe: yesterday, in 2018, ago.', en: 'The parliament passed the landmark legislation in 2018.', pl: 'Parlament uchwalił przełomową ustawę w 2018 roku.' },
+      { title: 'Sekwencja zdarzeń jedna po drugiej', desc: 'Narracja i opowiadania.', en: 'She unlocked the safe, retrieved the dossier, and vanished.', pl: 'Otworzyła sejf, wyjęła akta i zniknęła.' },
+      { title: 'Unreal Past: It\'s high time / I wish / Would rather (C1)', desc: 'Nierealna teraźniejszość w transformacjach maturalnych.', en: 'It is high time the government addressed the housing crisis.', pl: 'Najwyższy czas, aby rząd zajął się kryzysem mieszkaniowym.' }
+    ],
+    signals: ['yesterday / last week / in 2015', '... ago / When...?', "It's high time + podmiot"],
+    proTip: 'Słowo "ago" bezwzględnie wyklucza Present Perfect! Błąd "I have met him two years ago" to klasyczna pułapka. Pamiętaj też o "It\'s high time + Past Simple".'
+  },
+  {
+    id: 'past_continuous', name: 'Past Continuous', group: 'Past', code: 'PA.C',
+    tagline: 'Tło wydarzeń w przeszłości, czynności przerwane i uprzejme pytania',
+    formulas: {
+      pos: ['I/He/She/It + was + V-ing', 'You/We/They + were + V-ing'],
+      neg: ["Podmiot + wasn't / weren't + V-ing"],
+      q: ['Was / Were + podmiot + V-ing?']
+    },
+    uses: [
+      { title: 'Dłuższa czynność (tło) przerwana przez Past Simple', desc: 'Past Continuous + when + Past Simple.', en: 'We were negotiating the terms when the power suddenly went out.', pl: 'Negocjowaliśmy warunki, kiedy nagle zgasło światło.' },
+      { title: 'Dwie równoległe czynności (while / as) i konkretna godzina', desc: 'Obie działy się jednocześnie lub jedna trwała o konkretnej godzinie.', en: 'At midnight, I was still proofreading my dissertation.', pl: 'O północy wciąż robiłem korektę mojej rozprawy.' },
+      { title: 'Uprzejme pytania i prośby (C1)', desc: 'Z czasownikami wonder, hope, think.', en: 'I was wondering if you could spare a moment to review my proposal.', pl: 'Zastanawiałem się, czy mógłby pan poświęcić chwilę na moją propozycję.' }
+    ],
+    signals: ['while / as / just as', 'at 8 p.m. yesterday', 'all evening yesterday'],
+    proTip: 'Różnica znaczenia: "When I arrived, he left" (najpierw przyjechałem, potem wyszedł) vs "When I arrived, he was leaving" (był już w trakcie wychodzenia).'
+  },
+  {
+    id: 'past_perfect', name: 'Past Perfect Simple', group: 'Past', code: 'PA.P',
+    tagline: 'Czas zaprzeszły — czynność wcześniejsza niż inny moment w przeszłości',
+    formulas: {
+      pos: ['Podmiot + had + V3'],
+      neg: ["Podmiot + hadn't + V3"],
+      q: ['Had + podmiot + V3?']
+    },
+    uses: [
+      { title: 'Chronologia w przeszłości (By the time...)', desc: 'Zdarzenie A (Past Perfect) zaszło przed zdarzeniem B (Past Simple).', en: 'By the time the firefighters arrived, the blaze had destroyed the warehouse.', pl: 'Zanim przyjechali strażacy, pożar zniszczył magazyn.' },
+      { title: 'Inwersja C1: No sooner... than / Hardly... when', desc: 'Struktura gwarantująca wysokie punkty na maturze rozszerzonej.', en: 'No sooner had we boarded the train than it departed.', pl: 'Ledwo wsiedliśmy do pociągu, a ten ruszył.' },
+      { title: 'III Tryb Warunkowy, Mowa Zależna i I wish (przeszłość)', desc: 'Żal dotyczący przeszłości oraz cofnięcie czasu.', en: 'I wish I had taken that scholarship opportunity.', pl: 'Żałuję, że nie skorzystałem z tego stypendium.' }
+    ],
+    signals: ['by the time (+ Past Simple)', 'by 2010 / It was the first time', 'No sooner... than / Hardly... when'],
+    proTip: 'Po "No sooner" ZAWSZE idzie "than", a po "Hardly / Scarcely" ZAWSZE idzie "when" — oba wymagają inwersji: Had + podmiot + V3!'
+  },
+  {
+    id: 'past_perfect_continuous', name: 'Past Perfect Continuous', group: 'Past', code: 'PA.PC',
+    tagline: 'Czas trwania czynności aż do konkretnego momentu w przeszłości',
+    formulas: {
+      pos: ['Podmiot + had + been + V-ing'],
+      neg: ["Podmiot + hadn't + been + V-ing"],
+      q: ['Had + podmiot + been + V-ing?']
+    },
+    uses: [
+      { title: 'Długość trwania przed innym wydarzeniem w przeszłości', desc: 'Połączenie "for / since" z przeszłym punktem granicznym.', en: 'They had been negotiating for six hours before they reached a compromise.', pl: 'Negocjowali przez sześć godzin, zanim doszli do kompromisu.' },
+      { title: 'Wyjaśnienie przyczyny stanu w przeszłości', desc: 'Dlaczego ktoś był zmęczony lub miał czerwone oczy w przeszłości.', en: 'Her eyes were red because she had been staring at the monitor all night.', pl: 'Miała czerwone oczy, bo wpatrywała się w monitor całą noc.' }
+    ],
+    signals: ['for / since + kontekst Past Simple', 'before / until / by the time'],
+    proTip: 'Gdy podany jest czas trwania przed wejściem/zdarzeniem w przeszłości ("for two hours before..."), nie używaj Past Continuous — użyj Past Perfect Continuous!'
+  },
+  {
+    id: 'future_simple', name: 'Future Simple', group: 'Future', code: 'FU.S',
+    tagline: 'Spontaniczne decyzje, obietnice, przewidywania i oferty',
+    formulas: {
+      pos: ["Podmiot + will ('ll) + V1"],
+      neg: ["Podmiot + won't (will not) + V1"],
+      q: ['Will (lub Shall dla I/We) + podmiot + V1?']
+    },
+    uses: [
+      { title: 'Spontaniczne decyzje i oferty pomocy', desc: 'Podjęte w chwili mówienia, bez wcześniejszego planu.', en: 'Oh, we are out of toner. I will order a new cartridge right away.', pl: 'O, skończył się toner. Zaraz zamówię nowy wkład.' },
+      { title: 'Subiektywne przewidywania (think, hope, doubt, probably)', desc: 'Oparte na opinii, nie na widocznych dowodach.', en: 'I doubt the new regulations will significantly reduce emissions.', pl: 'Wątpię, by nowe regulacje znacząco ograniczyły emisje.' },
+      { title: 'Propozycje z "Shall I / Shall we" (B2/C1)', desc: 'Uprzejme oferowanie pomocy lub proponowanie wspólnego działania.', en: 'Shall we postpone the briefing until everyone has arrived?', pl: 'Czy mamy przełożyć odprawę, aż wszyscy przybędą?' }
+    ],
+    signals: ['I think / hope / expect / doubt', 'probably / perhaps / certainly', 'I promise / Shall we...?'],
+    proTip: 'Nigdy nie stawiaj "will" po spójnikach czasu (when, as soon as, until, by the time) ani po "if / unless" w I trybie warunkowym!'
+  },
+  {
+    id: 'future_continuous', name: 'Future Continuous', group: 'Future', code: 'FU.C',
+    tagline: 'Czynność w trakcie w konkretnym momencie w przyszłości',
+    formulas: {
+      pos: ['Podmiot + will + be + V-ing'],
+      neg: ["Podmiot + won't + be + V-ing"],
+      q: ['Will + podmiot + be + V-ing?']
+    },
+    uses: [
+      { title: 'Czynność w trakcie w określonym punkcie przyszłości', desc: 'Zacznie się wcześniej i będzie trwała o wskazanej godzinie.', en: 'This time next week, I will be sitting my extended English exam.', pl: 'O tej porze za tydzień będę pisał maturę rozszerzoną.' },
+      { title: 'Uprzejme pytania o czyjeś plany (C1)', desc: 'Bez wywierania presji na rozmówcy.', en: 'Will you be using the projector during the afternoon seminar?', pl: 'Czy będzie pan korzystał z projektora podczas popołudniowego seminarium?' }
+    ],
+    signals: ['this time tomorrow / next week', 'at 5 p.m. tomorrow', "in two hours' time"],
+    proTip: 'Widzisz "This time tomorrow / next Friday..." albo "Don\'t call me at 7 p.m., I..."? W 95% przypadków odpowiedzią jest Future Continuous.'
+  },
+  {
+    id: 'future_perfect', name: 'Future Perfect Simple', group: 'Future', code: 'FU.P',
+    tagline: 'Czynność ukończona PRZED określonym momentem w przyszłości',
+    formulas: {
+      pos: ['Podmiot + will + have + V3'],
+      neg: ["Podmiot + won't + have + V3"],
+      q: ['Will + podmiot + have + V3?']
+    },
+    uses: [
+      { title: 'Ukończenie przed przyszłym punktem granicznym (By...)', desc: 'Patrzymy wstecz z przyszłej perspektywy — zadanie będzie już gotowe.', en: 'By the end of the decade, autonomous vehicles will have transformed transport.', pl: 'Do końca dekady pojazdy autonomiczne przekształcą transport.' },
+      { title: 'Z czasownikami statycznymi przy "by + for" (C1)', desc: 'Gdy nie można użyć Future Perfect Continuous.', en: 'By next May, I will have known him for twenty years.', pl: 'Do przyszłego maja będę go znał już dwadzieścia lat.' }
+    ],
+    signals: ['by tomorrow / by 2030 / by then', 'by the end of the year', 'by the time (+ Present Simple)'],
+    proTip: 'Złota zasada CKE: "by + przyszłość" (najpóźniej do...) niemal zawsze wymaga Future Perfect Simple (will have + V3).'
+  },
+  {
+    id: 'future_perfect_continuous', name: 'Future Perfect Continuous', group: 'Future', code: 'FU.PC',
+    tagline: 'Jak długo czynność będzie już trwała w przyszłym punkcie czasu',
+    formulas: {
+      pos: ['Podmiot + will + have been + V-ing'],
+      neg: ["Podmiot + won't + have been + V-ing"],
+      q: ['Will + podmiot + have been + V-ing?']
+    },
+    uses: [
+      { title: 'Czas trwania aż do przyszłego punktu (By... + For...)', desc: 'Łączy perspektywę "by..." (punkt w przyszłości) oraz "for..." (okres trwania).', en: 'By next September, Professor Novak will have been lecturing here for thirty years.', pl: 'Do przyszłego września profesor Nowak będzie tu wykładał już od trzydziestu lat.' }
+    ],
+    signals: ['by (+ przyszłość) ... for (+ okres)', 'by the time ... for ...'],
+    proTip: 'Masz w zdaniu jednocześnie "by + przyszłość" ORAZ "for + czas trwania"? Użyj Future Perfect Continuous — CHYBA ŻE czasownik jest statyczny (know, be, own), wtedy Future Perfect Simple!'
+  }
+];
+
+/* ============================================================================
+   4. 5 MODUŁÓW BONUSOWYCH C1 / CKE
+   ============================================================================ */
+const BONUSES = [
+  {
+    badge: 'BONUS C1 #1',
+    title: 'Used to / Would / Be used to / Get used to',
+    summary: 'Cztery podobne konstrukcje, które oznaczają zupełnie co innego:',
+    points: [
+      { head: 'used to + V1 (dawny nawyk LUB stan)', ex: 'I used to live in Gdańsk. / He used to smoke.' },
+      { head: 'would + V1 (TYLKO dawny nawyk, NIE stan!)', ex: 'Every summer we would swim in the lake. (BŁĄD: would live)' },
+      { head: 'be used to + V-ing / rzeczownik (być przyzwyczajonym)', ex: 'She is used to working night shifts.' },
+      { head: 'get used to + V-ing / rzeczownik (przyzwyczajać się)', ex: 'You will soon get used to driving on the left.' }
+    ]
+  },
+  {
+    badge: 'BONUS C1 #2',
+    title: 'Future in the Past (was going to, would, was about to, was to)',
+    summary: 'Jak mówić o przyszłości widzianej z perspektywy przeszłości (częste w mowie zależnej i narracji):',
+    points: [
+      { head: 'was/were going to + V1 (niezrealizowany plan)', ex: 'I was going to call you, but my battery died.' },
+      { head: 'would + V1 (przewidywanie z przeszłości)', ex: 'She knew the decision would change her career.' },
+      { head: 'was/were about to + V1 (właśnie miałem coś zrobić)', ex: 'We were about to leave when the phone rang.' },
+      { head: 'was/were to + V1 (przeznaczenie / formalny plan)', ex: 'Little did he know he was to become a Nobel laureate.' }
+    ]
+  },
+  {
+    badge: 'BONUS C1 #3',
+    title: 'Unreal Past & Subjunctive (I wish, If only, High time, Would rather, As if)',
+    summary: 'Użycie czasów przeszłych do mówienia o nierealnej teraźniejszości lub żalu o przeszłość:',
+    points: [
+      { head: 'I wish / If only + Past Simple (teraźniejszość)', ex: 'I wish I knew the answer to this riddle.' },
+      { head: 'I wish / If only + Past Perfect (żal o przeszłość)', ex: 'If only I had backed up my thesis yesterday!' },
+      { head: "It's (high/about) time + podmiot + Past Simple", ex: "It's high time the council introduced stricter rules." },
+      { head: 'Would rather + inny podmiot + Past Simple / As if + Past', ex: "I'd rather you didn't mention my name. / He acts as if he owned the place." }
+    ]
+  },
+  {
+    badge: 'BONUS C1 #4',
+    title: 'Stative vs. Dynamic Verbs (Podwójne znaczenie)',
+    summary: 'Czasowniki statyczne nie przyjmują -ing, chyba że zmieniają znaczenie na świadomą czynność:',
+    points: [
+      { head: 'THINK (uważać vs rozważać)', ex: 'I think it is wrong. vs I am thinking of resigning.' },
+      { head: 'HAVE (posiadać vs doświadczać)', ex: 'They have a villa. vs They are having a heated debate.' },
+      { head: 'SEE (widzieć/rozumieć vs spotykać się)', ex: 'I see what you mean. vs I am seeing my lawyer tomorrow.' },
+      { head: 'TASTE / WEIGH / APPEAR / BE', ex: 'The soup tastes salty. vs The chef is tasting the soup.' }
+    ]
+  },
+  {
+    badge: 'BONUS C1 #5',
+    title: 'Zdania czasowe i inwersja (By the time, No sooner, Hardly, As soon as)',
+    summary: 'Struktury zapewniające maksimum punktów w transformacjach matury rozszerzonej:',
+    points: [
+      { head: 'Future Time Clauses (ZAKAZ "will")', ex: 'As soon as the results are published, we will notify you.' },
+      { head: 'No sooner + had + podmiot + V3 + THAN + Past Simple', ex: 'No sooner had we signed the contract than he changed his mind.' },
+      { head: 'Hardly / Scarcely + had + podmiot + V3 + WHEN + Past Simple', ex: 'Hardly had the plane taken off when turbulence began.' },
+      { head: 'By the time + Present Simple / Past Simple', ex: 'By the time you arrive, I will have finished the report.' }
+    ]
+  }
+];
+
+/* ============================================================================
+   5. PRESETY PORÓWNYWARKI VS MODE (6 PAR MATURALNYCH)
+   ============================================================================ */
+const VS_PRESETS = [
+  {
+    a: 'past_simple', b: 'present_perfect',
+    title: 'Past Simple vs Present Perfect',
+    exA: 'I lived in Warsaw for five years.', plA: 'Mieszkałem tam 5 lat (już tam nie mieszkam — przeszłość zamknięta).',
+    exB: 'I have lived in Warsaw for five years.', plB: 'Mieszkam tu od 5 lat (i nadal tu mieszkam).',
+    diff: 'Past Simple odcina przeszłość (ago, yesterday, in 2019). Present Perfect łączy przeszłość z teraźniejszością (for, since, skutek teraz).'
+  },
+  {
+    a: 'present_perfect', b: 'present_perfect_continuous',
+    title: 'Present Perfect Simple vs Continuous',
+    exA: 'I have written three essays this week.', plA: 'Napisałem 3 eseje (liczy się ukończony REZULTAT / ILOŚĆ).',
+    exB: 'I have been writing essays all afternoon.', plB: 'Piszę eseje całe popołudnie (liczy się PROCES / CZAS TRWANIA).',
+    diff: 'Simple odpowiada na "Ile? / Czy skończone?". Continuous odpowiada na "Jak długo?" i tłumaczy zmęczenie.'
+  },
+  {
+    a: 'past_simple', b: 'past_perfect',
+    title: 'Past Simple vs Past Perfect',
+    exA: 'When we arrived, the train left.', plA: 'Gdy dotarliśmy, pociąg odjechał (zdążyliśmy zobaczyć odjazd — po kolei).',
+    exB: 'When we arrived, the train had already left.', plB: 'Gdy dotarliśmy, pociąg już wcześniej odjechał (spóźniliśmy się).',
+    diff: 'Past Perfect cofa nas przed moment Past Simple (chronologia). Dwa czasy Past Simple to zdarzenia jedno po drugim.'
+  },
+  {
+    a: 'future_continuous', b: 'future_perfect',
+    title: 'Future Continuous vs Future Perfect',
+    exA: 'At 3 p.m. tomorrow, I will be flying to London.', plA: 'Jutro o 15:00 będę w trakcie lotu.',
+    exB: 'By 3 p.m. tomorrow, I will have landed in London.', plB: 'Do jutra do 15:00 będę już po wylądowaniu.',
+    diff: 'Future Continuous (at 3 p.m.) = w trakcie. Future Perfect (by 3 p.m.) = już całkowicie ukończone przed tą godziną.'
+  },
+  {
+    a: 'present_simple', b: 'present_continuous',
+    title: 'Present Simple vs Continuous (Stative)',
+    exA: 'I think this policy is unfair.', plA: 'Uważam, że ta polityka jest niesprawiedliwa (opinia — stan).',
+    exB: 'I am thinking of applying to Oxford.', plB: 'Rozważam aplikowanie na Oksford (świadomy proces).',
+    diff: 'Czasowniki statyczne (think, have, see, taste, be) w Present Simple wyrażają stan/cechę, a w Continuous chwilowe działanie.'
+  },
+  {
+    a: 'past_simple', b: 'past_continuous',
+    title: 'Past Simple vs Past Continuous',
+    exA: 'I cooked dinner when she called.', plA: 'Najpierw zadzwoniła, potem zacząłem gotować.',
+    exB: 'I was cooking dinner when she called.', plB: 'Byłem w trakcie gotowania, kiedy telefon mi przerwał.',
+    diff: 'Past Continuous tworzy tło i dłuższą czynność, którą przerywa nagłe zdarzenie w Past Simple.'
+  }
+];
+
+/* ============================================================================
+   6. BAZA DOKŁADNIE 120 UNIKALNYCH ZADAŃ CKE (30 MC, 30 CLOZE, 30 TRANSFORM, 30 TRANSLATE)
+   ============================================================================ */
+const QUESTIONS = [
+  // PRESENT SIMPLE (10: 3 mc, 2 cloze, 3 transform, 2 translate)
+  { id: 'ps1', tense: 'present_simple', type: 'mc', prompt: 'The committee ___ every first Monday of the month to review grant applications.', options: ['meets', 'is meeting', 'has met', 'will meet'], answer: 'meets', explanation: 'Regularna czynność ("every first Monday") wymaga Present Simple.' },
+  { id: 'ps2', tense: 'present_simple', type: 'mc', prompt: 'I will forward you the signed agreement as soon as the CEO ___ it.', options: ['approves', 'will approve', 'is approving', 'approved'], answer: 'approves', explanation: 'Po spójniku czasu "as soon as" w odniesieniu do przyszłości nie używamy "will" — stosujemy Present Simple.' },
+  { id: 'ps3', tense: 'present_simple', type: 'mc', prompt: 'According to the revised timetable, the express train to Kraków ___ at 06:15.', options: ['departs', 'is going to depart', 'has departed', 'will be departing'], answer: 'departs', explanation: 'Oficjalne rozkłady jazdy wyrażamy w Present Simple.' },
+  { id: 'ps4', tense: 'present_simple', type: 'cloze', prompt: 'This herbal remedy ___ (consist) entirely of organic ingredients.', answer: ['consists'], explanation: '"Consist of" to czasownik statyczny; w 3. os. l.poj. dodajemy -s.' },
+  { id: 'ps5', tense: 'present_simple', type: 'cloze', prompt: 'Unless the weather ___ (improve) dramatically, we will have to cancel the regatta.', answer: ['improves'], explanation: 'I tryb warunkowy po "unless" wymaga Present Simple.' },
+  { id: 'ps6', tense: 'present_simple', type: 'transform', prompt: 'The museum is open to visitors from 9 a.m. to 6 p.m. daily.', keyword: 'OPENS', before: 'The museum ', after: ' 9 a.m. every day.', answer: ['opens at'], explanation: 'Stały harmonogram otwarcia wyrażamy w Present Simple.' },
+  { id: 'ps7', tense: 'present_simple', type: 'transform', prompt: 'Who is the owner of this vintage motorcycle?', keyword: 'BELONG', before: 'Who ', after: ' to?', answer: ['does this vintage motorcycle belong', 'does this motorcycle belong'], explanation: '"Belong" to czasownik statyczny — pytanie w Present Simple z "does".' },
+  { id: 'ps8', tense: 'present_simple', type: 'transform', prompt: 'The flight is scheduled to leave at 11:40 p.m.', keyword: 'TAKES', before: 'The plane ', after: ' 11:40 p.m.', answer: ['takes off at'], explanation: 'Rozkłady lotów wyrażamy w Present Simple.' },
+  { id: 'ps9', tense: 'present_simple', type: 'translate', prompt: 'Please inform me (jak tylko przesyłka dotrze) to the warehouse.', answer: ['as soon as the parcel arrives', 'as soon as the package arrives', 'as soon as the delivery arrives'], explanation: 'Po "as soon as" używamy Present Simple zamiast Future Simple.' },
+  { id: 'ps10', tense: 'present_simple', type: 'translate', prompt: 'She (rzadko popełnia) mistakes when translating technical manuals.', answer: ['rarely makes', 'seldom makes'], explanation: 'Przysłówek częstotliwości (rarely/seldom) stoi przed czasownikiem głównym.' },
+
+  // PRESENT CONTINUOUS (10: 2 mc, 3 cloze, 2 transform, 3 translate)
+  { id: 'pc1', tense: 'present_continuous', type: 'mc', prompt: 'We cannot use the main conference room today because it ___ right now.', options: ['is being refurbished', 'refurbishes', 'is refurbishing', 'has refurbished'], answer: 'is being refurbished', explanation: 'Strona bierna w Present Continuous dla czynności w trakcie ("right now"): is being + V3.' },
+  { id: 'pc2', tense: 'present_continuous', type: 'mc', prompt: 'My flatmate ___ his dirty dishes in the sink! It drives me up the wall.', options: ['is constantly leaving', 'constantly leaves', 'has constantly left', 'was constantly leaving'], answer: 'is constantly leaving', explanation: 'Present Continuous z "constantly / always" wyraża irytację.' },
+  { id: 'pc3', tense: 'present_continuous', type: 'cloze', prompt: 'I ___ (think) of applying for an internship at the European Parliament this summer.', answer: ['am thinking', "'m thinking"], explanation: '"Think of" w znaczeniu "rozważać" jest dynamiczne -> Present Continuous.' },
+  { id: 'pc4', tense: 'present_continuous', type: 'cloze', prompt: 'Normally he is very generous, so I do not know why he ___ (be) so stingy today.', answer: ['is being', "'s being"], explanation: '"Is being + przymiotnik" oznacza chwilowe, nietypowe zachowanie.' },
+  { id: 'pc5', tense: 'present_continuous', type: 'cloze', prompt: 'We ___ (fly) to Zurich tomorrow morning; the boarding passes are already on my phone.', answer: ['are flying', "'re flying"], explanation: 'Ustalony plan na bliską przyszłość (mamy już bilety) -> Present Continuous.' },
+  { id: 'pc6', tense: 'present_continuous', type: 'transform', prompt: 'I have arranged to meet the estate agent at 5 p.m. today.', keyword: 'SEEING', before: 'I ', after: ' at 5 p.m. today.', answer: ['am seeing the estate agent', "'m seeing the estate agent"], explanation: '"See" w znaczeniu "spotykać się" w ustalonym terminie -> Present Continuous.' },
+  { id: 'pc7', tense: 'present_continuous', type: 'transform', prompt: 'It annoys me that Mark always borrows my charger without asking.', keyword: 'FOREVER', before: 'Mark ', after: ' my charger without asking!', answer: ['is forever borrowing', "'s forever borrowing"], explanation: 'Konstrukcja "be + forever + V-ing" wyraża irytację.' },
+  { id: 'pc8', tense: 'present_continuous', type: 'translate', prompt: 'For the time being, I (mieszkam u) my aunt until my lease starts.', answer: ['am staying with', "'m staying with", 'am living with', "'m living with"], explanation: 'Sytuacja tymczasowa ("for the time being") -> Present Continuous.' },
+  { id: 'pc9', tense: 'present_continuous', type: 'translate', prompt: 'Why (szef kuchni próbuje) the sauce again? Is something wrong with it?', answer: ['is the chef tasting'], explanation: '"Taste" jako świadoma czynność (próbowanie) -> Present Continuous.' },
+  { id: 'pc10', tense: 'present_continuous', type: 'translate', prompt: 'The cost of living (szybko rośnie) in major European capitals.', answer: ['is rising rapidly', 'is increasing rapidly', 'is rapidly rising'], explanation: 'Obecny trend i zmiana -> Present Continuous.' },
+
+  // PRESENT PERFECT SIMPLE (10: 3 mc, 2 cloze, 3 transform, 2 translate)
+  { id: 'pp1', tense: 'present_perfect', type: 'mc', prompt: 'This is the third time the airline ___ our flight this year.', options: ['has rescheduled', 'rescheduled', 'is rescheduling', 'reschedules'], answer: 'has rescheduled', explanation: 'Po "This is the first/second/third time..." ZAWSZE używamy Present Perfect.' },
+  { id: 'pp2', tense: 'present_perfect', type: 'mc', prompt: 'I ___ Dr. Kowalski since we attended a symposium in Vienna in 2019.', options: ['have known', 'have been knowing', 'knew', 'know'], answer: 'have known', explanation: 'Stan trwający od 2019 z czasownikiem statycznym "know" -> Present Perfect Simple.' },
+  { id: 'pp3', tense: 'present_perfect', type: 'mc', prompt: 'Where is Sarah? — She ___ to the archives to fetch the tax records; she should be back shortly.', options: ['has gone', 'has been', 'went', 'was going'], answer: 'has gone', explanation: '"Has gone to" = poszła i nadal tam jest.' },
+  { id: 'pp4', tense: 'present_perfect', type: 'cloze', prompt: 'So far this quarter, the startup ___ (secure) funding from four venture capital firms.', answer: ['has secured', "'s secured"], explanation: '"So far this quarter" (niezakończony okres + konkretny wynik) -> Present Perfect Simple.' },
+  { id: 'pp5', tense: 'present_perfect', type: 'cloze', prompt: 'The negotiations ___ (not / yield) any tangible results yet.', answer: ['have not yielded', "haven't yielded"], explanation: 'Słowo "yet" w przeczeniu wymaga Present Perfect Simple.' },
+  { id: 'pp6', tense: 'present_perfect', type: 'transform', prompt: 'The last time I played chess was two years ago.', keyword: 'FOR', before: 'I ', after: ' two years.', answer: ["haven't played chess for", 'have not played chess for'], explanation: 'Klasyczna transformacja CKE: Present Perfect przeczący + "for".' },
+  { id: 'pp7', tense: 'present_perfect', type: 'transform', prompt: 'She started working as a freelance interpreter in 2021.', keyword: 'SINCE', before: 'She ', after: ' 2021.', answer: ['has worked as a freelance interpreter since', 'has been a freelance interpreter since', "'s worked as a freelance interpreter since"], explanation: 'Czynność trwająca od konkretnego roku -> Present Perfect + "since".' },
+  { id: 'pp8', tense: 'present_perfect', type: 'transform', prompt: 'I have never seen a more compelling documentary.', keyword: 'EVER', before: 'This is the most compelling documentary ', after: '.', answer: ['I have ever seen', "I've ever seen"], explanation: 'Konstrukcja ze stopniem najwyższym + Present Perfect + "ever".' },
+  { id: 'pp9', tense: 'present_perfect', type: 'translate', prompt: 'The board (właśnie ogłosił) the appointment of a new chief financial officer.', answer: ['has just announced', "'s just announced"], explanation: 'Niedawne wydarzenie z "just" -> Present Perfect Simple.' },
+  { id: 'pp10', tense: 'present_perfect', type: 'translate', prompt: 'I (nigdy wcześniej nie czytałem) such a compelling biography.', answer: ['have never read', "'ve never read"], explanation: 'Doświadczenie z "never" -> Present Perfect Simple.' },
+
+  // PRESENT PERFECT CONTINUOUS (10: 2 mc, 3 cloze, 2 transform, 3 translate)
+  { id: 'ppc1', tense: 'present_perfect_continuous', type: 'mc', prompt: 'You look utterly exhausted. ___ on that coding assignment all night?', options: ['Have you been working', 'Have you worked', 'Did you work', 'Are you working'], answer: 'Have you been working', explanation: 'Widoczny skutek uboczny (zmęczenie) po długim procesie ("all night") -> Present Perfect Continuous.' },
+  { id: 'ppc2', tense: 'present_perfect_continuous', type: 'mc', prompt: 'Why is the pavement soaking wet? — It ___ heavily since dawn.', options: ['has been raining', 'has rained', 'was raining', 'is raining'], answer: 'has been raining', explanation: 'Proces trwający od świtu, którego skutek widać teraz.' },
+  { id: 'ppc3', tense: 'present_perfect_continuous', type: 'cloze', prompt: 'How long ___ (they / renovate) the historic town hall?', answer: ['have they been renovating'], explanation: 'Pytanie "How long...?" o trwającą czynność dynamiczną -> Present Perfect Continuous.' },
+  { id: 'ppc4', tense: 'present_perfect_continuous', type: 'cloze', prompt: 'I ___ (try) to get through to customer support for forty minutes, and I am still on hold.', answer: ['have been trying', "'ve been trying"], explanation: 'Czynność trwająca 40 minut i wciąż niezakończona.' },
+  { id: 'ppc5', tense: 'present_perfect_continuous', type: 'cloze', prompt: 'She ___ (not / feel) well lately, so she decided to schedule a check-up.', answer: ['has not been feeling', "hasn't been feeling"], explanation: 'Ciągły stan samopoczucia w ostatnim czasie ("lately").' },
+  { id: 'ppc6', tense: 'present_perfect_continuous', type: 'transform', prompt: 'He started learning Mandarin three years ago and he still takes classes.', keyword: 'BEEN', before: 'He ', after: ' for three years.', answer: ['has been learning Mandarin', "'s been learning Mandarin"], explanation: 'Start w przeszłości + kontynuacja teraz -> Present Perfect Continuous.' },
+  { id: 'ppc7', tense: 'present_perfect_continuous', type: 'transform', prompt: 'It began snowing at 6 a.m. and it has not stopped yet.', keyword: 'SINCE', before: 'It ', after: ' 6 a.m.', answer: ['has been snowing since', "'s been snowing since"], explanation: 'Nieprzerwany proces od 6:00 -> has been snowing since.' },
+  { id: 'ppc8', tense: 'present_perfect_continuous', type: 'translate', prompt: 'My colleagues (przygotowują tę prezentację) since Monday morning.', answer: ['have been preparing this presentation', "'ve been preparing this presentation"], explanation: 'Nacisk na trwanie czynności od poniedziałku aż do teraz.' },
+  { id: 'ppc9', tense: 'present_perfect_continuous', type: 'translate', prompt: 'I (szukam moich okularów) all morning, but they are nowhere to be found.', answer: ['have been looking for my glasses', "'ve been looking for my glasses"], explanation: '"All morning" wskazuje na długotrwały proces.' },
+  { id: 'ppc10', tense: 'present_perfect_continuous', type: 'translate', prompt: 'Scientists (badają to zjawisko) for over a decade.', answer: ['have been investigating this phenomenon', 'have been studying this phenomenon', 'have been researching this phenomenon'], explanation: 'Czynność trwająca od ponad dekady aż do teraz -> Present Perfect Continuous.' },
+
+  // PAST SIMPLE (10: 3 mc, 2 cloze, 3 transform, 2 translate)
+  { id: 'pas1', tense: 'past_simple', type: 'mc', prompt: 'It is high time the city council ___ stricter regulations on air pollution.', options: ['introduced', 'introduces', 'has introduced', 'will introduce'], answer: 'introduced', explanation: 'Konstrukcja C1 "It is high time + podmiot" ZAWSZE wymaga Past Simple.' },
+  { id: 'pas2', tense: 'past_simple', type: 'mc', prompt: 'The renowned architect ___ the blueprints for the museum two decades ago.', options: ['drafted', 'has drafted', 'was drafting', 'had drafted'], answer: 'drafted', explanation: 'Słowo "ago" bezwzględnie wymaga Past Simple.' },
+  { id: 'pas3', tense: 'past_simple', type: 'mc', prompt: 'She entered the auditorium, ___ her notes on the lectern, and addressed the audience.', options: ['placed', 'was placing', 'had placed', 'has placed'], answer: 'placed', explanation: 'Sekwencja czynności następujących po sobie -> Past Simple.' },
+  { id: 'pas4', tense: 'past_simple', type: 'cloze', prompt: 'When ___ (the company / launch) its flagship electric vehicle?', answer: ['did the company launch'], explanation: 'Pytanie "When...?" o konkretny moment w przeszłości -> Past Simple.' },
+  { id: 'pas5', tense: 'past_simple', type: 'cloze', prompt: 'I would rather you ___ (not / mention) my name during tomorrow\'s meeting.', answer: ['did not mention', "didn't mention"], explanation: '"Would rather + inny podmiot" (C1) wymaga Past Simple dla teraźniejszości/przyszłości.' },
+  { id: 'pas6', tense: 'past_simple', type: 'transform', prompt: 'You really ought to start revising for your final exams now.', keyword: 'HIGH', before: 'It is ', after: ' revising for your final exams.', answer: ['high time you started'], explanation: 'Transformacja C1: "It is high time + podmiot + Past Simple".' },
+  { id: 'pas7', tense: 'past_simple', type: 'transform', prompt: 'How long ago did they abolish that outdated law?', keyword: 'WHEN', before: 'Do you know ', after: ' that outdated law?', answer: ['when they abolished'], explanation: 'Pytanie pośrednie bez inwersji w Past Simple.' },
+  { id: 'pas8', tense: 'past_simple', type: 'transform', prompt: 'When I was a child, I lived in a small coastal village.', keyword: 'USED', before: 'When I was a child, I ', after: ' in a small coastal village.', answer: ['used to live'], explanation: 'Dawny stan w przeszłości wyrażamy przez "used to + V1" (nie "would"!).' },
+  { id: 'pas9', tense: 'past_simple', type: 'translate', prompt: 'In 2015, the researchers (odkryli nowy gatunek) of deep-sea coral.', answer: ['discovered a new species'], explanation: 'Konkretny rok w przeszłości ("In 2015") -> Past Simple.' },
+  { id: 'pas10', tense: 'past_simple', type: 'translate', prompt: 'I wish I (znał odpowiedź) to this complex mathematical riddle.', answer: ['knew the answer'], explanation: '"I wish" odnoszące się do teraźniejszości wymaga Past Simple.' },
+
+  // PAST CONTINUOUS (10: 2 mc, 3 cloze, 2 transform, 3 translate)
+  { id: 'pac1', tense: 'past_continuous', type: 'mc', prompt: 'At 11 p.m. last night, the journalists ___ the breaking news story for the morning edition.', options: ['were still editing', 'still edited', 'had still edited', 'have still been editing'], answer: 'were still editing', explanation: 'Czynność w trakcie o konkretnej godzinie w przeszłości.' },
+  { id: 'pac2', tense: 'past_continuous', type: 'mc', prompt: 'I ___ if you might be available for a brief consultation on Friday afternoon.', options: ['was wondering', 'wondered', 'had wondered', 'have wondered'], answer: 'was wondering', explanation: 'Past Continuous z "wonder" to bardzo uprzejma forma C1.' },
+  { id: 'pac3', tense: 'past_continuous', type: 'cloze', prompt: 'What ___ (you / do) when the fire alarm went off in the laboratory?', answer: ['were you doing'], explanation: 'Pytanie o czynność w trakcie w momencie przerwania.' },
+  { id: 'pac4', tense: 'past_continuous', type: 'cloze', prompt: 'As I ___ (cross) the courtyard, I noticed a suspicious package near the bench.', answer: ['was crossing'], explanation: 'Spójnik "As" wprowadza czynność tła w Past Continuous.' },
+  { id: 'pac5', tense: 'past_continuous', type: 'cloze', prompt: 'They ___ (not / pay) attention to the safety briefing, which led to a costly error.', answer: ['were not paying', "weren't paying"], explanation: 'Przeczenie w Past Continuous opisujące trwającą sytuację.' },
+  { id: 'pac6', tense: 'past_continuous', type: 'transform', prompt: 'During our drive to the coast, we ran out of petrol.', keyword: 'WHILE', before: 'We ran out of petrol ', after: ' to the coast.', answer: ['while we were driving'], explanation: 'Zamiana "During + rzeczownik" na "while + Past Continuous".' },
+  { id: 'pac7', tense: 'past_continuous', type: 'transform', prompt: 'He was in the middle of a speech when the microphone failed.', keyword: 'GIVING', before: 'He ', after: ' when the microphone failed.', answer: ['was giving a speech'], explanation: '"In the middle of" oddajemy przez Past Continuous.' },
+  { id: 'pac8', tense: 'past_continuous', type: 'translate', prompt: 'While the guests (jedli kolację), a live jazz quartet played softly in the corner.', answer: ['were having dinner', 'were eating dinner'], explanation: 'Czynność tła po "while" -> Past Continuous.' },
+  { id: 'pac9', tense: 'past_continuous', type: 'translate', prompt: 'The wind (wył za oknem) and the temperature was dropping rapidly.', answer: ['was howling outside the window', 'was howling outside'], explanation: 'Opis scenerii/tła w przeszłości -> Past Continuous.' },
+  { id: 'pac10', tense: 'past_continuous', type: 'translate', prompt: 'I (właśnie miałem wyjść) when the courier arrived.', answer: ['was about to leave', 'was just about to leave'], explanation: 'Konstrukcja Future in the Past: "was about to + V1".' },
+
+  // PAST PERFECT SIMPLE (10: 3 mc, 2 cloze, 3 transform, 2 translate)
+  { id: 'pap1', tense: 'past_perfect', type: 'mc', prompt: 'By the time the paramedics reached the remote cabin, the hiker ___ consciousness.', options: ['had already regained', 'already regained', 'was already regaining', 'has already regained'], answer: 'had already regained', explanation: '"By the time + Past Simple" -> wcześniejsza czynność w Past Perfect.' },
+  { id: 'pap2', tense: 'past_perfect', type: 'mc', prompt: 'No sooner ___ the contract than the client demanded a major revision.', options: ['had we signed', 'we had signed', 'did we sign', 'we signed'], answer: 'had we signed', explanation: 'Inwersja C1: "No sooner + had + podmiot + V3 + than".' },
+  { id: 'pap3', tense: 'past_perfect', type: 'mc', prompt: 'It was the first time I ___ such an intricate piece of classical music performed live.', options: ['had ever heard', 'have ever heard', 'ever heard', 'was ever hearing'], answer: 'had ever heard', explanation: '"It was the first time..." (w przeszłości) wymaga Past Perfect.' },
+  { id: 'pap4', tense: 'past_perfect', type: 'cloze', prompt: 'Hardly ___ (the plane / take off) when severe turbulence forced the crew to suspend service.', answer: ['had the plane taken off'], explanation: 'Inwersja po "Hardly... when": had + podmiot + V3.' },
+  { id: 'pap5', tense: 'past_perfect', type: 'cloze', prompt: 'If you ___ (back up) your files yesterday, you would not have lost the entire thesis.', answer: ['had backed up', "'d backed up"], explanation: 'III tryb warunkowy: If + Past Perfect.' },
+  { id: 'pap6', tense: 'past_perfect', type: 'transform', prompt: 'Immediately after the doors opened, the crowd rushed inside.', keyword: 'SOONER', before: 'No ', after: ' than the crowd rushed inside.', answer: ['sooner had the doors opened'], explanation: 'Transformacja C1 z inwersją: No sooner had + podmiot + V3.' },
+  { id: 'pap7', tense: 'past_perfect', type: 'transform', prompt: 'I regret not accepting their job offer last year.', keyword: 'WISH', before: 'I ', after: ' their job offer last year.', answer: ['wish I had accepted', "wish I'd accepted"], explanation: 'Żal dotyczący przeszłości: "I wish + Past Perfect".' },
+  { id: 'pap8', tense: 'past_perfect', type: 'transform', prompt: 'She finished her speech and immediately after that the lights went out.', keyword: 'HARDLY', before: 'Hardly ', after: ' when the lights went out.', answer: ['had she finished her speech'], explanation: 'Inwersja C1: "Hardly had + podmiot + V3 + when".' },
+  { id: 'pap9', tense: 'past_perfect', type: 'translate', prompt: 'By 2010, the author (opublikował już pięć) bestselling novels.', answer: ['had already published five'], explanation: '"By + rok z przeszłości" -> Past Perfect Simple.' },
+  { id: 'pap10', tense: 'past_perfect', type: 'translate', prompt: 'He admitted that he (nigdy wcześniej nie prowadził) a lorry.', answer: ['had never driven'], explanation: 'Mowa zależna w przeszłości cofa Present Perfect do Past Perfect.' },
+
+  // PAST PERFECT CONTINUOUS (10: 2 mc, 3 cloze, 2 transform, 3 translate)
+  { id: 'papc1', tense: 'past_perfect_continuous', type: 'mc', prompt: 'The detectives ___ the suspect for three weeks before they finally gathered enough evidence.', options: ['had been tailing', 'were tailing', 'have been tailing', 'tailed'], answer: 'had been tailing', explanation: 'Czas trwania ("for three weeks") przed punktem w przeszłości ("before they gathered").' },
+  { id: 'papc2', tense: 'past_perfect_continuous', type: 'mc', prompt: 'When I walked into the studio, my hands were stiff because I ___ the cello for four hours.', options: ['had been practising', 'was practising', 'practised', 'have been practising'], answer: 'had been practising', explanation: 'Przyczyna stanu w przeszłości (sztywne dłonie) przez długi proces.' },
+  { id: 'papc3', tense: 'past_perfect_continuous', type: 'cloze', prompt: 'The lawn was drenched because it ___ (pour) down all night before the sun came out.', answer: ['had been pouring', "'d been pouring"], explanation: 'Skutek w przeszłości ("was drenched") po procesie ("all night").' },
+  { id: 'papc4', tense: 'past_perfect_continuous', type: 'cloze', prompt: 'By the time the merger collapsed, both corporations ___ (negotiate) for months.', answer: ['had been negotiating', "'d been negotiating"], explanation: 'Czas trwania ("for months") aż do punktu w przeszłości.' },
+  { id: 'papc5', tense: 'past_perfect_continuous', type: 'cloze', prompt: 'She was out of breath because she ___ (run) to catch the last commuter train.', answer: ['had been running', "'d been running"], explanation: 'Przyczyna fizycznego stanu w przeszłości.' },
+  { id: 'papc6', tense: 'past_perfect_continuous', type: 'transform', prompt: 'We waited for two hours, and then the ferry finally arrived.', keyword: 'BEEN', before: 'We ', after: ' for two hours before the ferry finally arrived.', answer: ['had been waiting', "'d been waiting"], explanation: 'Podkreślenie czasu trwania przed kolejnym wydarzeniem w przeszłości.' },
+  { id: 'papc7', tense: 'past_perfect_continuous', type: 'transform', prompt: 'Tom\'s eyes were sore after staring at spreadsheets all afternoon.', keyword: 'BECAUSE', before: 'Tom\'s eyes were sore ', after: ' at spreadsheets all afternoon.', answer: ['because he had been staring', "because he'd been staring"], explanation: 'Wyjaśnienie przyczyny stanu w przeszłości -> Past Perfect Continuous.' },
+  { id: 'papc8', tense: 'past_perfect_continuous', type: 'translate', prompt: 'Before she won the championship, she (trenowała codziennie) for six years.', answer: ['had been training every day', 'had been training daily'], explanation: 'Czynność trwająca 6 lat przed wygraną w przeszłości.' },
+  { id: 'papc9', tense: 'past_perfect_continuous', type: 'translate', prompt: 'They (nie rozmawiali ze sobą) for months when they unexpectedly met at the wedding.', answer: ['had not been speaking to each other', "hadn't been speaking to each other", 'had not been talking to each other', "hadn't been talking to each other"], explanation: 'Przeczenie w Past Perfect Continuous z "for months".' },
+  { id: 'papc10', tense: 'past_perfect_continuous', type: 'translate', prompt: 'How long (pracowałeś w Brukseli) before you moved to Geneva?', answer: ['had you been working in Brussels'], explanation: 'Pytanie o czas trwania przed punktem w przeszłości.' },
+
+  // FUTURE SIMPLE (10: 3 mc, 2 cloze, 3 transform, 2 translate)
+  { id: 'fs1', tense: 'future_simple', type: 'mc', prompt: 'I am convinced that artificial intelligence ___ many administrative roles within the next decade.', options: ['will reshape', 'is reshaping', 'reshapes', 'has reshaped'], answer: 'will reshape', explanation: 'Subiektywne przewidywanie ("I am convinced") -> Future Simple.' },
+  { id: 'fs2', tense: 'future_simple', type: 'mc', prompt: 'Those boxes look terribly heavy. Hold on, I ___ you carry them upstairs.', options: ['will help', 'am going to help', 'am helping', 'help'], answer: 'will help', explanation: 'Spontaniczna oferta pomocy podjęta w chwili mówienia.' },
+  { id: 'fs3', tense: 'future_simple', type: 'mc', prompt: '___ we adjourn the meeting now and reconvene after lunch?', options: ['Shall', 'Will', 'Do', 'Are'], answer: 'Shall', explanation: 'Propozycje z "I / we" tworzymy za pomocą "Shall".' },
+  { id: 'fs4', tense: 'future_simple', type: 'cloze', prompt: 'I promise I ___ (not / let) you down when it comes to delivering the final prototype.', answer: ['will not let', "won't let"], explanation: 'Obietnica ("I promise") wymaga Future Simple.' },
+  { id: 'fs5', tense: 'future_simple', type: 'cloze', prompt: 'If you touch that live wire, you ___ (get) a severe electric shock!', answer: ['will get', "'ll get"], explanation: 'I tryb warunkowy (ostrzeżenie) w zdaniu głównym -> Future Simple.' },
+  { id: 'fs6', tense: 'future_simple', type: 'transform', prompt: 'I doubt that the weather will clear up before evening.', keyword: 'PROBABLY', before: 'The weather ', after: ' before evening.', answer: ['probably will not clear up', "probably won't clear up", 'will probably not clear up'], explanation: 'Przewidywanie z "probably" w Future Simple.' },
+  { id: 'fs7', tense: 'future_simple', type: 'transform', prompt: 'Would you like me to proofread your cover letter?', keyword: 'SHALL', before: '', after: ' your cover letter?', answer: ['Shall I proofread'], explanation: 'Uprzejma oferta pomocy z "Shall I + V1".' },
+  { id: 'fs8', tense: 'future_simple', type: 'transform', prompt: 'I promise never to reveal your secret to anyone.', keyword: 'WILL', before: 'I promise I ', after: ' your secret to anyone.', answer: ['will never reveal', "'ll never reveal"], explanation: 'Obietnica wyrażona przez "will + never + V1".' },
+  { id: 'fs9', tense: 'future_simple', type: 'translate', prompt: 'I forgot to send the invoice! Don\'t worry, I (wyślę ją natychmiast).', answer: ['will send it immediately', "'ll send it immediately", 'will send it right away', "'ll send it right away"], explanation: 'Spontaniczna decyzja podjęta w momencie mówienia.' },
+  { id: 'fs10', tense: 'future_simple', type: 'translate', prompt: 'I hope the new manager (zrozumie nasze obawy) regarding the workload.', answer: ['will understand our concerns'], explanation: 'Po czasowniku "hope" w odniesieniu do przyszłości -> Future Simple.' },
+
+  // FUTURE CONTINUOUS (10: 2 mc, 3 cloze, 2 transform, 3 translate)
+  { id: 'fc1', tense: 'future_continuous', type: 'mc', prompt: 'This time next month, we ___ along the Amalfi Coast in a rented convertible.', options: ['will be driving', 'will drive', 'will have driven', 'drive'], answer: 'will be driving', explanation: '"This time next month" to klasyczny wyznacznik Future Continuous.' },
+  { id: 'fc2', tense: 'future_continuous', type: 'mc', prompt: '___ the company van tomorrow morning? I need to transport some exhibition stands.', options: ['Will you be using', 'Will you have used', 'Do you use', 'Have you used'], answer: 'Will you be using', explanation: 'Uprzejme pytanie o czyjeś plany (C1) -> Future Continuous.' },
+  { id: 'fc3', tense: 'future_continuous', type: 'cloze', prompt: 'At 10 a.m. on Tuesday, the astronauts ___ (perform) a scheduled spacewalk.', answer: ['will be performing', "'ll be performing"], explanation: 'Konkretna godzina w przyszłości + czynność w trakcie.' },
+  { id: 'fc4', tense: 'future_continuous', type: 'cloze', prompt: 'I ___ (not / attend) the gala dinner next Friday because I will be abroad.', answer: ['will not be attending', "won't be attending"], explanation: 'Przeczenie w Future Continuous dla rutyny/planu.' },
+  { id: 'fc5', tense: 'future_continuous', type: 'cloze', prompt: 'In ten years\' time, most consumers ___ (buy) groceries almost exclusively online.', answer: ['will be buying', "'ll be buying"], explanation: 'Przewidywanie tego, co będzie w trakcie w określonym punkcie w przyszłości.' },
+  { id: 'fc6', tense: 'future_continuous', type: 'transform', prompt: 'My flight to Tokyo departs at 8 p.m. and lasts 12 hours, so at midnight I will be in the air.', keyword: 'FLYING', before: 'At midnight, I ', after: ' to Tokyo.', answer: ['will be flying', "'ll be flying"], explanation: 'Czynność w trakcie o północy w przyszłości.' },
+  { id: 'fc7', tense: 'future_continuous', type: 'transform', prompt: 'Could you tell me if you plan to pass by the pharmacy later?', keyword: 'PASSING', before: '', after: ' by the pharmacy later?', answer: ['Will you be passing'], explanation: 'Uprzejme pytanie o plany w Future Continuous.' },
+  { id: 'fc8', tense: 'future_continuous', type: 'translate', prompt: 'This time tomorrow, she (będzie bronić swojej pracy) in front of the committee.', answer: ['will be defending her thesis', "'ll be defending her thesis"], explanation: '"This time tomorrow" -> Future Continuous.' },
+  { id: 'fc9', tense: 'future_continuous', type: 'translate', prompt: 'Don\'t come at 7 p.m. — we (będziemy wtedy jedli) dinner.', answer: ['will be having', "'ll be having", 'will be eating', "'ll be eating"], explanation: 'Czynność w trakcie o 19:00 -> Future Continuous.' },
+  { id: 'fc10', tense: 'future_continuous', type: 'translate', prompt: 'Please do not ring me at 3 p.m., as I (będę prowadził rozmowę) with a client.', answer: ['will be conducting an interview', 'will be having a meeting', 'will be talking'], explanation: 'Czynność w trakcie o konkretnej godzinie w przyszłości.' },
+
+  // FUTURE PERFECT SIMPLE (10: 3 mc, 2 cloze, 3 transform, 2 translate)
+  { id: 'fp1', tense: 'future_perfect', type: 'mc', prompt: 'By the end of this year, the construction consortium ___ the new suspension bridge.', options: ['will have completed', 'will be completing', 'will complete', 'completes'], answer: 'will have completed', explanation: '"By the end of this year" wymaga Future Perfect Simple.' },
+  { id: 'fp2', tense: 'future_perfect', type: 'mc', prompt: 'By the time you finish reading this manual, I ___ all the necessary software updates.', options: ['will have installed', 'will install', 'have installed', 'will be installing'], answer: 'will have installed', explanation: '"By the time + Present Simple" łączy się z Future Perfect Simple.' },
+  { id: 'fp3', tense: 'future_perfect', type: 'mc', prompt: 'I am afraid the exhibition ___ by the time we get back from our business trip.', options: ['will have closed', 'will close', 'is closing', 'will be closing'], answer: 'will have closed', explanation: 'Zdarzenie zostanie zakończone przed naszym powrotem.' },
+  { id: 'fp4', tense: 'future_perfect', type: 'cloze', prompt: 'Do you think humanity ___ (establish) a permanent base on Mars by 2050?', answer: ['will have established'], explanation: '"By 2050" -> Future Perfect Simple.' },
+  { id: 'fp5', tense: 'future_perfect', type: 'cloze', prompt: 'By next May, I ___ (know) my best friend for exactly twenty years.', answer: ['will have known', "'ll have known"], explanation: 'PUŁAPKA CKE: "know" jest czasownikiem statycznym -> Future Perfect Simple (NIE Continuous!).' },
+  { id: 'fp6', tense: 'future_perfect', type: 'transform', prompt: 'The printer will finish printing all 500 brochures before noon.', keyword: 'HAVE', before: 'By noon, the printer ', after: ' all 500 brochures.', answer: ['will have finished printing', "'ll have finished printing", 'will have printed'], explanation: '"Before noon" -> "By noon + Future Perfect Simple".' },
+  { id: 'fp7', tense: 'future_perfect', type: 'transform', prompt: 'They will not reach a verdict before the judge returns.', keyword: 'BY', before: 'They will not have reached a verdict ', after: ' returns.', answer: ['by the time the judge'], explanation: 'Konstrukcja "by the time + Present Simple".' },
+  { id: 'fp8', tense: 'future_perfect', type: 'transform', prompt: 'We will repay the entire mortgage before 2035.', keyword: 'REPAID', before: 'By 2035, we ', after: ' the entire mortgage.', answer: ['will have repaid', "'ll have repaid"], explanation: 'Zakończenie przed rokiem 2035 -> Future Perfect Simple.' },
+  { id: 'fp9', tense: 'future_perfect', type: 'translate', prompt: 'By Friday afternoon, the team (złoży już raport) to the ministry.', answer: ['will have submitted the report', 'will have already submitted the report'], explanation: '"By Friday afternoon" -> Future Perfect Simple.' },
+  { id: 'fp10', tense: 'future_perfect', type: 'translate', prompt: 'Hopefully, the storm (minie do czasu, gdy) we leave the theatre.', answer: ['will have passed by the time'], explanation: 'Czynność ukończona przed przyszłym momentem.' },
+
+  // FUTURE PERFECT CONTINUOUS (10: 2 mc, 3 cloze, 2 transform, 3 translate)
+  { id: 'fpc1', tense: 'future_perfect_continuous', type: 'mc', prompt: 'By next August, Dr. Evans ___ cardiac surgery at this hospital for twenty-five years.', options: ['will have been practising', 'will have practised', 'will be practising', 'has been practising'], answer: 'will have been practising', explanation: '"By next August" + "for twenty-five years" -> Future Perfect Continuous.' },
+  { id: 'fpc2', tense: 'future_perfect_continuous', type: 'mc', prompt: 'When the clock strikes midnight, we ___ non-stop for fourteen hours.', options: ['will have been driving', 'will be driving', 'will have driven', 'are driving'], answer: 'will have been driving', explanation: 'Długość trwania czynności ("for fourteen hours") w przyszłym momencie.' },
+  { id: 'fpc3', tense: 'future_perfect_continuous', type: 'cloze', prompt: 'By the end of this month, the archaeologists ___ (excavate) the Roman ruins for two full years.', answer: ['will have been excavating', "'ll have been excavating"], explanation: 'Podwójny sygnał: "By the end of this month" + "for two full years".' },
+  { id: 'fpc4', tense: 'future_perfect_continuous', type: 'cloze', prompt: 'In December, my parents ___ (live) in their countryside cottage for a decade.', answer: ['will have been living', "'ll have been living"], explanation: 'Nacisk na 10-letni okres trwania w przyszłym punkcie czasu.' },
+  { id: 'fpc5', tense: 'future_perfect_continuous', type: 'cloze', prompt: 'She will be completely drained at 6 p.m. because she ___ (conduct) interviews since 9 a.m.', answer: ['will have been conducting', "'ll have been conducting"], explanation: 'Przyszłe zmęczenie wynikające z długiego procesu.' },
+  { id: 'fpc6', tense: 'future_perfect_continuous', type: 'transform', prompt: 'I started writing this novel in 2024, so in 2027 it will be three years of writing.', keyword: 'BEEN', before: 'By 2027, I ', after: ' this novel for three years.', answer: ['will have been writing', "'ll have been writing"], explanation: 'Transformacja na Future Perfect Continuous: will have been + V-ing.' },
+  { id: 'fpc7', tense: 'future_perfect_continuous', type: 'transform', prompt: 'Next week marks five years of Tom working as a software architect here.', keyword: 'WORKING', before: 'By next week, Tom ', after: ' as a software architect here for five years.', answer: ['will have been working', "'ll have been working"], explanation: '"By next week" + "for five years" -> will have been working.' },
+  { id: 'fpc8', tense: 'future_perfect_continuous', type: 'translate', prompt: 'By 5 p.m., the technicians (będą naprawiać serwer) for six hours.', answer: ['will have been repairing the server', 'will have been fixing the server'], explanation: 'Punkt w przyszłości ("By 5 p.m.") + długość trwania ("for six hours").' },
+  { id: 'fpc9', tense: 'future_perfect_continuous', type: 'translate', prompt: 'By the time the train arrives, we (będziemy czekać na peronie) for over an hour.', answer: ['will have been waiting on the platform', "'ll have been waiting on the platform"], explanation: 'Future Perfect Continuous podkreślający długie oczekiwanie.' },
+  { id: 'fpc10', tense: 'future_perfect_continuous', type: 'translate', prompt: 'How long (będziesz się uczył francuskiego) by the time you take the exam?', answer: ['will you have been studying French', 'will you have been learning French'], explanation: '"How long" + "by the time + przyszłość" -> Future Perfect Continuous.' }
+];
+
+/* ============================================================================
+   7. STAN APLIKACJI I LOCALSTORAGE
+   ============================================================================ */
+const STORAGE_KEY = 'tense_arch_duo_v3';
+const defaultState = {
+  theme: 'light', // Jasny jako domyślny (jak w Duolingo)
+  sound: true,
+  xp: 0,
+  stats: {},
+  solvedIds: [],
+  mistakes: [],
+  examHistory: [],
+  streak: 0,
+  lastActiveDate: null
+};
+
+let appState = loadState();
+let currentView = 'dashboard';
+let compendiumTab = 'Present';
+let activeTenseId = null;
+
+// Strefa ćwiczeń (Duolingo Lesson Runner)
+let practiceConfig = { tense: 'all', type: 'all', mode: 'all', length: 10 };
+let practiceInSession = false;
+let practiceQueue = [];
+let practiceIndex = 0;
+let practiceSelectedOpt = null;
+let practiceAnswered = false;
+let practiceSessionStats = { correct: 0, total: 0, combo: 0, xpEarned: 0 };
+
+// Symulator Matury
+let examActive = false;
+let examQuestions = [];
+let examAnswers = {};
+let examTimerInterval = null;
+let examSecondsLeft = 900;
+let examFinished = false;
+
+// Porównywarka VS
+let vsSelectedA = 'past_simple';
+let vsSelectedB = 'present_perfect';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return JSON.parse(JSON.stringify(defaultState));
+    return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
+  } catch (e) {
+    return JSON.parse(JSON.stringify(defaultState));
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+  } catch (e) {}
+  updateGlobalUI();
+}
+
+function touchStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (appState.lastActiveDate === today) return;
+  const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+  appState.streak = (appState.lastActiveDate === yesterday) ? (appState.streak + 1) : 1;
+  appState.lastActiveDate = today;
+}
+
+/* ============================================================================
+   8. PARSER ODPOWIEDZI, TIMELINE SVG, MOTYW, DŹWIĘK
+   ============================================================================ */
+function normalizeAnswer(str) {
+  if (!str) return '';
+  return str.trim().toLowerCase().replace(/[’`]/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '');
+}
+
+function checkUserAnswer(userInput, acceptedAnswers) {
+  const normUser = normalizeAnswer(userInput);
+  if (!normUser) return false;
+  const list = Array.isArray(acceptedAnswers) ? acceptedAnswers : [acceptedAnswers];
+  const expand = (s) => s
+    .replace(/\bi'm\b/g, 'i am').replace(/\bhe's\b/g, 'he is').replace(/\bshe's\b/g, 'she is')
+    .replace(/\bit's\b/g, 'it is').replace(/\bwe're\b/g, 'we are').replace(/\bthey're\b/g, 'they are')
+    .replace(/\byou're\b/g, 'you are').replace(/\bisn't\b/g, 'is not').replace(/\baren't\b/g, 'are not')
+    .replace(/\bwasn't\b/g, 'was not').replace(/\bweren't\b/g, 'were not')
+    .replace(/\bdon't\b/g, 'do not').replace(/\bdoesn't\b/g, 'does not').replace(/\bdidn't\b/g, 'did not')
+    .replace(/\bhaven't\b/g, 'have not').replace(/\bhasn't\b/g, 'has not').replace(/\bhadn't\b/g, 'had not')
+    .replace(/\bwon't\b/g, 'will not').replace(/\b'll\b/g, ' will').replace(/\b've\b/g, ' have')
+    .replace(/\b'd\b/g, ' had').replace(/\s+/g, ' ').trim();
+  const expandedUser = expand(normUser);
+  return list.some(ans => {
+    const normAns = normalizeAnswer(ans);
+    return normUser === normAns || expandedUser === expand(normAns);
+  });
+}
+
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  document.getElementById('toast-message').textContent = msg;
+  el.classList.remove('hidden');
+  el.classList.add('flex');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    el.classList.add('hidden');
+    el.classList.remove('flex');
+  }, 2400);
+}
+
+function getTenseStats(tenseId) {
+  const s = appState.stats[tenseId] || { correct: 0, total: 0 };
+  const pool = QUESTIONS.filter(q => q.tense === tenseId);
+  const solvedCount = pool.filter(q => appState.solvedIds.includes(q.id)).length;
+  const mastery = pool.length ? Math.round((solvedCount / pool.length) * 100) : 0;
+  const accuracy = s.total > 0 ? Math.round((s.correct / s.total) * 100) : null;
+  return { ...s, solvedCount, totalPool: pool.length, mastery, accuracy };
+}
+
+function getOverallReadiness() {
+  return Math.round((appState.solvedIds.length / QUESTIONS.length) * 100);
+}
+
+function getGroupTheme(group) {
+  if (group === 'Present') return { hex: '#58CC02', darkHex: '#46A302', bg: 'bg-feather', border: 'border-featherDark', text: 'text-feather', soft: 'bg-feather/15 text-featherDark dark:text-feather', btn: 'duo-btn-green' };
+  if (group === 'Past') return { hex: '#1CB0F6', darkHex: '#1899D6', bg: 'bg-macaw', border: 'border-macawDark', text: 'text-macaw', soft: 'bg-macaw/15 text-macawDark dark:text-macaw', btn: 'duo-btn-blue' };
+  return { hex: '#CE82FF', darkHex: '#A568CC', bg: 'bg-beetle', border: 'border-beetleDark', text: 'text-beetle', soft: 'bg-beetle/15 text-beetleDark dark:text-beetle', btn: 'duo-btn-purple' };
+}
+
+function renderTimelineSVG(tenseId) {
+  const t = TENSES.find(x => x.id === tenseId);
+  const c = getGroupTheme(t.group).hex;
+  let g = '';
+  switch (tenseId) {
+    case 'present_simple':
+      g = `<circle cx="130" cy="58" r="6" fill="${c}" opacity=".5"/><circle cx="190" cy="58" r="6" fill="${c}" opacity=".75"/><circle cx="250" cy="58" r="8" fill="${c}" class="svg-pulse"/><circle cx="310" cy="58" r="6" fill="${c}" opacity=".75"/><circle cx="370" cy="58" r="6" fill="${c}" opacity=".5"/><text x="250" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">NAWYK / FAKT / ROZKŁAD</text>`;
+      break;
+    case 'present_continuous':
+      g = `<path d="M 200 58 Q 212 44 224 58 T 248 58 T 272 58 T 296 58" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="250" cy="58" r="7" fill="${c}" class="svg-pulse"/><text x="250" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">W TRAKCIE TERAZ / PLAN</text>`;
+      break;
+    case 'present_perfect':
+      g = `<circle cx="135" cy="58" r="7" fill="${c}"/><path d="M 142 58 Q 195 22 243 53" fill="none" stroke="${c}" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/><circle cx="250" cy="58" r="7" fill="${c}" class="svg-pulse"/><text x="192" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">SKUTEK / MOST DO TERAZ</text>`;
+      break;
+    case 'present_perfect_continuous':
+      g = `<circle cx="105" cy="58" r="6" fill="${c}"/><path d="M 111 58 Q 123 44 135 58 T 159 58 T 183 58 T 207 58 T 231 58 T 250 58" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="250" cy="58" r="7" fill="${c}" class="svg-pulse"/><text x="178" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">CIĄGŁY PROCES DO TERAZ</text>`;
+      break;
+    case 'past_simple':
+      g = `<circle cx="145" cy="58" r="9" fill="${c}" class="svg-pulse"/><text x="145" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">ZAKOŃCZONY PUNKT (AGO)</text>`;
+      break;
+    case 'past_continuous':
+      g = `<path d="M 80 58 Q 92 44 104 58 T 128 58 T 152 58 T 176 58" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><line x1="142" y1="36" x2="142" y2="78" stroke="#FF4B4B" stroke-width="3" stroke-dasharray="4 3"/><circle cx="142" cy="58" r="6" fill="#FF4B4B"/><text x="135" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">TŁO + PRZERWANIE</text>`;
+      break;
+    case 'past_perfect':
+      g = `<circle cx="95" cy="58" r="8" fill="${c}" class="svg-pulse"/><circle cx="180" cy="58" r="6" fill="#777777"/><path d="M 103 58 Q 138 28 173 54" fill="none" stroke="${c}" stroke-width="3.5" stroke-dasharray="5 4" stroke-linecap="round"/><text x="138" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">1. PAST PERF → 2. PAST SIMPLE</text>`;
+      break;
+    case 'past_perfect_continuous':
+      g = `<path d="M 65 58 Q 77 44 89 58 T 113 58 T 137 58 T 161 58" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="170" cy="58" r="7" fill="#777777"/><text x="122" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">PROCES DO PUNKTU W PRZESZŁOŚCI</text>`;
+      break;
+    case 'future_simple':
+      g = `<circle cx="355" cy="58" r="9" fill="${c}" class="svg-pulse"/><path d="M 255 54 Q 305 26 346 54" fill="none" stroke="${c}" stroke-width="3.5" stroke-dasharray="5 4" stroke-linecap="round"/><text x="355" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">DECYZJA / OBIETNICA / OPINIA</text>`;
+      break;
+    case 'future_continuous':
+      g = `<path d="M 305 58 Q 317 44 329 58 T 353 58 T 377 58 T 401 58" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="355" cy="58" r="7" fill="${c}" class="svg-pulse"/><text x="355" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">W TRAKCIE (THIS TIME TOMORROW)</text>`;
+      break;
+    case 'future_perfect':
+      g = `<circle cx="345" cy="58" r="8" fill="${c}" class="svg-pulse"/><line x1="395" y1="34" x2="395" y2="80" stroke="#777777" stroke-width="3" stroke-dasharray="4 3"/><text x="345" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">UKOŃCZONE PRZED (BY...)</text>`;
+      break;
+    case 'future_perfect_continuous':
+      g = `<path d="M 260 58 Q 272 44 284 58 T 308 58 T 332 58 T 356 58 T 380 58" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round"/><line x1="395" y1="34" x2="395" y2="80" stroke="#777777" stroke-width="3" stroke-dasharray="4 3"/><text x="330" y="24" text-anchor="middle" fill="${c}" font-size="12" font-weight="800">CZAS TRWANIA (BY + FOR)</text>`;
+      break;
+  }
+  return `
+    <svg viewBox="0 0 500 100" class="w-full h-auto max-h-28 select-none">
+      <line x1="25" y1="58" x2="475" y2="58" stroke="currentColor" stroke-opacity="0.18" stroke-width="4" stroke-linecap="round"/>
+      <line x1="250" y1="36" x2="250" y2="78" stroke="currentColor" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="4 4"/>
+      <text x="35" y="92" fill="currentColor" fill-opacity="0.5" font-size="11" font-weight="800">PAST</text>
+      <text x="250" y="92" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-size="11" font-weight="900">NOW</text>
+      <text x="465" y="92" text-anchor="end" fill="currentColor" fill-opacity="0.5" font-size="11" font-weight="800">FUTURE</text>
+      ${g}
+    </svg>
+  `;
+}
+
+function applyTheme() {
+  const isDark = appState.theme === 'dark';
+  document.documentElement.classList.toggle('dark', isDark);
+  const meta = document.getElementById('theme-color-meta');
+  if (meta) meta.setAttribute('content', isDark ? '#131F24' : '#FFFFFF');
+  const tBtn = document.getElementById('theme-btn');
+  if (tBtn) tBtn.textContent = isDark ? '☀️' : '🌙';
+  const sBtn = document.getElementById('sound-btn');
+  if (sBtn) sBtn.textContent = appState.sound ? '🔊' : '🔇';
+}
+
+function toggleTheme() {
+  appState.theme = appState.theme === 'dark' ? 'light' : 'dark';
+  playSound('tap');
+  applyTheme();
+  saveState();
+}
+
+function toggleSound() {
+  appState.sound = !appState.sound;
+  if (appState.sound) playSound('tap');
+  applyTheme();
+  saveState();
+  showToast(appState.sound ? 'Dźwięki włączone' : 'Dźwięki wyciszone');
+}
+
+function updateGlobalUI() {
+  const r = getOverallReadiness();
+  const sStreak = document.getElementById('stat-streak');
+  const sXp = document.getElementById('stat-xp');
+  const sRead = document.getElementById('stat-readiness');
+  if (sStreak) sStreak.textContent = appState.streak;
+  if (sXp) sXp.textContent = `${appState.xp} XP`;
+  if (sRead) sRead.textContent = `${r}%`;
+
+  const mCount = appState.mistakes.length;
+  const dm = document.getElementById('desktop-mistakes-badge');
+  const mm = document.getElementById('mobile-mistakes-badge');
+  if (dm) dm.textContent = mCount;
+  if (mm) {
+    mm.textContent = mCount;
+    mm.classList.toggle('hidden', mCount === 0);
+  }
+
+  document.querySelectorAll('.dnav-item').forEach(btn => {
+    const active = btn.getAttribute('data-dnav') === currentView;
+    btn.className = `dnav-item w-full flex items-center justify-between px-4 py-3 rounded-2xl font-extrabold text-sm uppercase tracking-wide transition ${
+      active ? 'duo-nav-active' : 'border-2 border-transparent text-duoSub dark:text-duoDarkSub hover:bg-duoBgSoft dark:hover:bg-duoDarkCard'
+    }`;
+  });
+
+  document.querySelectorAll('.mnav-item').forEach(btn => {
+    const active = btn.getAttribute('data-mnav') === currentView;
+    btn.className = `mnav-item relative flex flex-col items-center justify-center py-1.5 rounded-xl transition ${
+      active ? 'text-macaw bg-macaw/10 font-black' : 'text-duoSub dark:text-duoDarkSub'
+    }`;
+  });
+}
+
+function hideFeedbackDrawer() {
+  const d = document.getElementById('feedback-drawer');
+  if (d) d.classList.add('hidden');
+}
+
+function navigate(view) {
+  playSound('tap');
+  hideFeedbackDrawer();
+  if (examActive && view !== 'exam') {
+    clearInterval(examTimerInterval);
+    examActive = false;
+  }
+  currentView = view;
+  if (view === 'compendium') activeTenseId = null;
+  if (view === 'practice' && !practiceInSession) {
+    // Pokazuje ekran konfiguracji sesji
+  }
+  updateGlobalUI();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openTenseDetail(tenseId) {
+  playSound('tap');
+  activeTenseId = tenseId;
+  currentView = 'compendium';
+  updateGlobalUI();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openBonusesTab() {
+  playSound('tap');
+  activeTenseId = null;
+  compendiumTab = 'Bonuses';
+  currentView = 'compendium';
+  updateGlobalUI();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function startTensePractice(tenseId) {
+  practiceConfig = { tense: tenseId, type: 'all', mode: 'all', length: 10 };
+  currentView = 'practice';
+  startPracticeSession();
+}
+
+function startMistakesPractice() {
+  if (appState.mistakes.length === 0) {
+    showToast('Bank Błędów jest pusty! Świetna robota!');
+    return;
+  }
+  practiceConfig = { tense: 'all', type: 'all', mode: 'mistakes', length: 20 };
+  currentView = 'practice';
+  startPracticeSession();
+}
+
+function startWeakestPractice() {
+  practiceConfig = { tense: 'all', type: 'all', mode: 'weakest', length: 10 };
+  currentView = 'practice';
+  startPracticeSession();
+}
+
+/* ============================================================================
+   9. RENDEROWANIE WIDOKÓW
+   ============================================================================ */
+function renderMain() {
+  const main = document.getElementById('main-content');
+  if (currentView === 'dashboard') main.innerHTML = renderDashboardView();
+  else if (currentView === 'compendium') main.innerHTML = activeTenseId ? renderTenseDetailView(activeTenseId) : renderCompendiumListView();
+  else if (currentView === 'vs') main.innerHTML = renderVSView();
+  else if (currentView === 'practice') main.innerHTML = practiceInSession ? renderLessonRunnerView() : renderPracticeLobbyView();
+  else if (currentView === 'exam') main.innerHTML = renderExamView();
+}
+
+/* --- 1. DASHBOARD (DUOLINGO UNITS & TACTILE PATH) --- */
+function renderDashboardView() {
+  const readiness = getOverallReadiness();
+  const totalAttempts = Object.values(appState.stats).reduce((a, s) => a + s.total, 0);
+  const totalCorrect = Object.values(appState.stats).reduce((a, s) => a + s.correct, 0);
+  const acc = totalAttempts > 0 ? Math.round((totalCorrect / totalAttempts) * 100) : 0;
+
+  const weakest = [...TENSES]
+    .map(t => ({ ...t, ...getTenseStats(t.id) }))
+    .sort((a, b) => a.mastery - b.mastery || (a.accuracy ?? -1) - (b.accuracy ?? -1))
+    .slice(0, 3);
+
+  const units = [
+    { num: 'UNIT 1', title: 'CZASY TERAŹNIEJSZE (PRESENT)', desc: 'Nawyki, plany, skutki i procesy do teraz', group: 'Present', bg: 'bg-feather', border: 'border-featherDark', bar: 'bg-feather' },
+    { num: 'UNIT 2', title: 'CZASY PRZESZŁE (PAST)', desc: 'Narracja, tło, chronologia i inwersja C1', group: 'Past', bg: 'bg-macaw', border: 'border-macawDark', bar: 'bg-macaw' },
+    { num: 'UNIT 3', title: 'CZASY PRZYSZŁE (FUTURE)', desc: 'Decyzje, prognozy, punkty graniczne By...', group: 'Future', bg: 'bg-beetle', border: 'border-beetleDark', bar: 'bg-beetle' }
+  ];
+
+  return `
+    <div class="animate-view space-y-6">
+      <!-- Hero Progress Card -->
+      <div class="duo-card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-lg bg-feather/15 text-featherDark dark:text-feather font-black text-xs uppercase tracking-wider mb-1.5">Matura Rozszerzona B2+/C1</span>
+            <h1 class="font-black text-2xl sm:text-3xl tracking-tight">Twoja Ścieżka Czasów</h1>
+            <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub mt-1">
+              Opanowane zadania: <span class="text-duoText dark:text-white">${appState.solvedIds.length}/120</span> • Skuteczność: <span class="text-feather">${acc}%</span>
+            </p>
+          </div>
+          <div class="flex gap-2.5">
+            <button onclick="practiceConfig={tense:'all',type:'all',mode:'all',length:10}; currentView='practice'; startPracticeSession();" class="duo-btn duo-btn-green px-5 text-xs sm:text-sm flex-1 sm:flex-none">
+              ▶ Kontynuuj naukę
+            </button>
+            <button onclick="navigate('exam')" class="duo-btn duo-btn-blue px-4 text-xs sm:text-sm">
+              ⏱️ Matura
+            </button>
+          </div>
+        </div>
+        <!-- Glossy Progress Bar -->
+        <div>
+          <div class="flex justify-between text-xs font-extrabold uppercase text-duoSub dark:text-duoDarkSub mb-1.5">
+            <span>Gotowość maturalna</span>
+            <span class="text-feather font-black">${readiness}%</span>
+          </div>
+          <div class="duo-progress-track">
+            <div class="duo-progress-fill bg-feather" style="width:${Math.max(4, readiness)}%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Najsłabsze ogniwa & Szybkie akcje -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2 duo-card p-5 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-black text-lg">🎯 Najsłabsze ogniwa</h2>
+              <p class="text-xs font-bold text-duoSub dark:text-duoDarkSub">Czasy wymagające powtórki przed maturą</p>
+            </div>
+            <button onclick="startWeakestPractice()" class="duo-btn duo-btn-orange px-4 text-xs min-h-[40px]">Ćwicz je</button>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+            ${weakest.map(t => `
+              <div onclick="openTenseDetail('${t.id}')" class="duo-card duo-card-interactive p-3.5 flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-[10px] font-bold text-duoSub">${t.code}</div>
+                  <div class="font-extrabold text-xs mt-0.5">${t.name}</div>
+                </div>
+                <span class="font-black text-sm text-cardinal">${t.mastery}%</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <!-- Kafelek PWA / Bank Błędów -->
+        <div class="duo-card p-5 flex flex-col justify-between gap-3">
+          <div>
+            <div class="font-black text-lg">🩹 Bank Błędów</div>
+            <p class="text-xs font-bold text-duoSub dark:text-duoDarkSub mt-0.5">Masz <strong class="text-cardinal">${appState.mistakes.length}</strong> zadań do poprawy</p>
+          </div>
+          <div class="space-y-2">
+            <button onclick="startMistakesPractice()" class="duo-btn duo-btn-red w-full text-xs">Napraw błędy</button>
+            <button onclick="openPwaModal()" class="duo-btn duo-btn-ghost w-full text-xs">📱 Na telefon / PWA</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 KOLOROWE JEDNOSTKI (UNITS 1-3) -->
+      ${units.map(u => `
+        <section class="space-y-3">
+          <!-- Unit Banner -->
+          <div class="${u.bg} border-2 ${u.border} border-b-4 rounded-2xl p-4 sm:p-5 text-white flex items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-black uppercase tracking-widest opacity-85">${u.num}</div>
+              <h2 class="font-black text-lg sm:text-xl">${u.title}</h2>
+              <p class="text-xs sm:text-sm font-bold opacity-90">${u.desc}</p>
+            </div>
+            <button onclick="compendiumTab='${u.group}'; navigate('compendium')" class="shrink-0 px-3.5 py-2 rounded-xl bg-black/15 hover:bg-black/25 font-extrabold text-xs uppercase border-2 border-white/25 transition">
+              📘 Przewodnik
+            </button>
+          </div>
+
+          <!-- 4 Kafelki Czasów -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            ${TENSES.filter(t => t.group === u.group).map(t => {
+              const st = getTenseStats(t.id);
+              return `
+                <div onclick="openTenseDetail('${t.id}')" class="duo-card duo-card-interactive p-4 flex flex-col justify-between gap-3">
+                  <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                      <span class="font-mono text-[11px] font-bold px-2 py-0.5 rounded-lg bg-duoBgSoft dark:bg-duoDarkBg text-duoSub dark:text-duoDarkSub">${t.code}</span>
+                      <span class="font-black text-xs ${st.mastery === 100 ? 'text-feather' : 'text-duoSub'}">${st.solvedCount}/${st.totalPool}</span>
+                    </div>
+                    <div class="font-black text-sm leading-snug">${t.name}</div>
+                  </div>
+                  <div class="space-y-2">
+                    <div class="duo-progress-track h-3">
+                      <div class="duo-progress-fill ${u.bar}" style="width:${st.mastery}%"></div>
+                    </div>
+                    <div class="flex justify-between items-center pt-1">
+                      <span class="text-[11px] font-extrabold text-duoSub">${st.mastery}% opanowania</span>
+                      <button onclick="event.stopPropagation(); startTensePractice('${t.id}')" class="text-[11px] font-black uppercase text-macaw hover:underline">Ćwicz →</button>
+                    </div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `).join('')}
+
+      <!-- UNIT 4: BONUSY C1/CKE -->
+      <section>
+        <div onclick="openBonusesTab()" class="cursor-pointer bg-fox border-2 border-foxDark border-b-4 rounded-2xl p-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:brightness-105 active:translate-y-0.5 transition">
+          <div>
+            <div class="text-xs font-black uppercase tracking-widest opacity-85">UNIT 4 // POZIOM C1 & CKE</div>
+            <h2 class="font-black text-xl">5 Modułów Bonusowych Matury Rozszerzonej</h2>
+            <p class="text-sm font-bold opacity-90 mt-0.5">Used to / Would • Future in the Past • Unreal Past • Stative Verbs • Inwersja</p>
+          </div>
+          <span class="shrink-0 px-4 py-2.5 rounded-xl bg-white text-foxDark font-black text-xs uppercase text-center">Otwórz Bonusy →</span>
+        </div>
+      </section>
+    </div>
+  `;
+}
+
+/* --- 2. KOMPENDIUM (LISTA + SZCZEGÓŁY + 5 BONUSÓW C1) --- */
+function renderCompendiumListView() {
+  const tabs = [
+    { id: 'Present', label: 'Present (4)', cls: 'duo-btn-green' },
+    { id: 'Past', label: 'Past (4)', cls: 'duo-btn-blue' },
+    { id: 'Future', label: 'Future (4)', cls: 'duo-btn-purple' },
+    { id: 'Bonuses', label: '⭐ Bonusy C1 (5)', cls: 'duo-btn-orange' }
+  ];
+
+  return `
+    <div class="animate-view space-y-5">
+      <div>
+        <h1 class="font-black text-2xl sm:text-3xl">Kompendium 12 Czasów & C1</h1>
+        <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub">Wybierz grupę, aby zobaczyć osie czasu, wzory i pułapki CKE.</p>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        ${tabs.map(tab => `
+          <button onclick="playSound('tap'); compendiumTab='${tab.id}'; renderMain()" class="duo-btn shrink-0 px-4 text-xs ${compendiumTab === tab.id ? tab.cls : 'duo-btn-ghost'}">
+            ${tab.label}
+          </button>
+        `).join('')}
+      </div>
+
+      ${compendiumTab === 'Bonuses' ? `
+        <div class="space-y-4">
+          ${BONUSES.map(b => `
+            <div class="duo-card p-5 space-y-3">
+              <span class="inline-block px-2.5 py-1 rounded-lg bg-fox/15 text-foxDark dark:text-fox font-black text-xs uppercase">${b.badge}</span>
+              <h2 class="font-black text-xl">${b.title}</h2>
+              <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub">${b.summary}</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                ${b.points.map(p => `
+                  <div class="p-3.5 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder">
+                    <div class="font-extrabold text-xs uppercase tracking-wide">${p.head}</div>
+                    <div class="font-mono text-xs font-bold text-macaw mt-1.5">"${p.ex}"</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : `
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          ${TENSES.filter(t => t.group === compendiumTab).map(t => {
+            const st = getTenseStats(t.id);
+            const th = getGroupTheme(t.group);
+            return `
+              <div onclick="openTenseDetail('${t.id}')" class="duo-card duo-card-interactive p-5 flex flex-col justify-between gap-4">
+                <div>
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="font-mono text-xs font-bold px-2.5 py-1 rounded-lg ${th.soft}">${t.code}</span>
+                    <span class="font-black text-xs text-duoSub">${st.solvedCount}/${st.totalPool} zadań</span>
+                  </div>
+                  <h3 class="font-black text-xl">${t.name}</h3>
+                  <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub mt-1">${t.tagline}</p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t-2 border-duoBorder dark:border-duoDarkBorder">
+                  <span class="text-xs font-black uppercase ${th.text}">Otwórz lekcję →</span>
+                  <span class="font-black text-xs text-duoSub">${st.mastery}%</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `}
+    </div>
+  `;
+}
+
+function renderTenseDetailView(tenseId) {
+  const t = TENSES.find(x => x.id === tenseId);
+  const th = getGroupTheme(t.group);
+  return `
+    <div class="animate-view space-y-5">
+      <button onclick="playSound('tap'); activeTenseId=null; renderMain()" class="duo-btn duo-btn-ghost px-4 text-xs min-h-[40px]">
+        ← Wróć do listy
+      </button>
+
+      <div class="duo-card p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <span class="inline-block font-mono text-xs font-bold px-2.5 py-1 rounded-lg ${th.soft} mb-2">${t.group.toUpperCase()} // ${t.code}</span>
+          <h1 class="font-black text-2xl sm:text-3xl">${t.name}</h1>
+          <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub mt-1">${t.tagline}</p>
+        </div>
+        <button onclick="startTensePractice('${t.id}')" class="duo-btn ${th.btn} px-6 text-sm shrink-0">
+          🎯 Przećwicz tylko ten czas
+        </button>
+      </div>
+
+      <!-- Oś czasu SVG -->
+      <div class="duo-card p-4 sm:p-5">
+        <div class="text-xs font-black uppercase tracking-wider text-duoSub mb-1">Wizualna oś czasu</div>
+        ${renderTimelineSVG(t.id)}
+      </div>
+
+      <!-- Formuły -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        ${[
+          { k: 'pos', label: '+ Twierdzenie', col: 'text-feather' },
+          { k: 'neg', label: '− Przeczenie', col: 'text-cardinal' },
+          { k: 'q', label: '? Pytanie', col: 'text-macaw' }
+        ].map(f => `
+          <div class="duo-card p-4 space-y-2">
+            <div class="text-xs font-black uppercase ${f.col}">${f.label}</div>
+            ${t.formulas[f.k].map(line => `<div class="font-mono text-xs font-bold p-2.5 rounded-xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder">${line}</div>`).join('')}
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Zastosowania -->
+      <div class="space-y-3">
+        <h2 class="font-black text-lg">Zastosowania maturalne (B2+/C1)</h2>
+        ${t.uses.map((u, i) => `
+          <div class="duo-card p-4 sm:p-5 space-y-2">
+            <div class="font-black text-base"><span class="font-mono text-macaw mr-2">0${i + 1}</span>${u.title}</div>
+            <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub">${u.desc}</p>
+            <div class="p-3.5 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder mt-2">
+              <div class="text-sm font-extrabold">"${u.en}"</div>
+              <div class="text-xs font-bold text-duoSub dark:text-duoDarkSub mt-1">→ ${u.pl}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Słowa klucze -->
+      <div class="duo-card p-4 sm:p-5">
+        <div class="text-xs font-black uppercase tracking-wider text-duoSub mb-2.5">Słowa klucze (Signal Words)</div>
+        <div class="flex flex-wrap gap-2">
+          ${t.signals.map(s => `<span class="font-mono text-xs font-bold px-3 py-1.5 rounded-xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder">${s}</span>`).join('')}
+        </div>
+      </div>
+
+      <!-- Pułapka CKE -->
+      <div class="p-5 rounded-2xl bg-cardinal/10 border-2 border-cardinal border-b-4 space-y-1.5">
+        <div class="text-xs font-black uppercase text-cardinal">⚠️ Pułapka Maturalna CKE</div>
+        <p class="text-sm font-bold leading-relaxed">${t.proTip}</p>
+      </div>
+    </div>
+  `;
+}
+
+/* --- 3. PORÓWNYWARKA VS MODE --- */
+function renderVSView() {
+  const tA = TENSES.find(x => x.id === vsSelectedA);
+  const tB = TENSES.find(x => x.id === vsSelectedB);
+  const match = VS_PRESETS.find(p => (p.a === vsSelectedA && p.b === vsSelectedB) || (p.a === vsSelectedB && p.b === vsSelectedA));
+
+  return `
+    <div class="animate-view space-y-5">
+      <div>
+        <h1 class="font-black text-2xl sm:text-3xl">⚡ Porównywarka VS Mode</h1>
+        <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub">Zestaw najtrudniejsze pary maturalne albo dowolne 2 czasy obok siebie.</p>
+      </div>
+
+      <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        ${VS_PRESETS.map(p => {
+          const active = (vsSelectedA === p.a && vsSelectedB === p.b);
+          return `<button onclick="playSound('tap'); vsSelectedA='${p.a}'; vsSelectedB='${p.b}'; renderMain()" class="duo-btn shrink-0 px-4 text-xs ${active ? 'duo-btn-purple' : 'duo-btn-ghost'}">${p.title}</button>`;
+        }).join('')}
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <select onchange="vsSelectedA=this.value; renderMain()" class="p-3.5 rounded-2xl bg-white dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder font-extrabold text-sm">
+          ${TENSES.map(t => `<option value="${t.id}" ${t.id === vsSelectedA ? 'selected' : ''}>${t.name}</option>`).join('')}
+        </select>
+        <select onchange="vsSelectedB=this.value; renderMain()" class="p-3.5 rounded-2xl bg-white dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder font-extrabold text-sm">
+          ${TENSES.map(t => `<option value="${t.id}" ${t.id === vsSelectedB ? 'selected' : ''}>${t.name}</option>`).join('')}
+        </select>
+      </div>
+
+      ${match ? `
+        <div class="p-5 rounded-2xl bg-beetle/15 border-2 border-beetle border-b-4 space-y-3">
+          <div class="text-xs font-black uppercase text-beetleDark dark:text-beetle">Kontrast w tej samej sytuacji</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="duo-card p-4">
+              <div class="text-xs font-black uppercase text-macaw">${TENSES.find(x => x.id === match.a).name}</div>
+              <div class="font-extrabold text-sm mt-1">"${match.exA}"</div>
+              <div class="text-xs font-bold text-duoSub mt-1">→ ${match.plA}</div>
+            </div>
+            <div class="duo-card p-4">
+              <div class="text-xs font-black uppercase text-feather">${TENSES.find(x => x.id === match.b).name}</div>
+              <div class="font-extrabold text-sm mt-1">"${match.exB}"</div>
+              <div class="text-xs font-bold text-duoSub mt-1">→ ${match.plB}</div>
+            </div>
+          </div>
+          <p class="text-sm font-bold"><strong>Kluczowa różnica:</strong> ${match.diff}</p>
+        </div>
+      ` : ''}
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        ${[tA, tB].map(t => `
+          <div class="duo-card p-5 space-y-3">
+            <div class="font-black text-xl">${t.name}</div>
+            <div class="p-2 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg">${renderTimelineSVG(t.id)}</div>
+            <div class="font-mono text-xs font-bold p-3 rounded-xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder">${t.formulas.pos[0]}</div>
+            <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub">${t.uses[0].title}: ${t.uses[0].desc}</p>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `;
+}
+
+/* --- 4. STREFA ĆWICZEŃ (LOBBY + DUOLINGO LESSON RUNNER) --- */
+function shuffleArray(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function getTypeLabel(t) {
+  return { mc: 'Wybór wielokrotny', cloze: 'Uzupełnianie luk', transform: 'Transformacja CKE', translate: 'Tłumaczenie PL → EN' }[t] || t;
+}
+
+function renderPracticeLobbyView() {
+  return `
+    <div class="animate-view max-w-2xl mx-auto space-y-5">
+      <div class="duo-card p-6 space-y-5">
+        <div>
+          <span class="inline-block px-2.5 py-1 rounded-lg bg-feather/15 text-featherDark dark:text-feather font-black text-xs uppercase mb-1.5">120 zadań CKE</span>
+          <h1 class="font-black text-2xl sm:text-3xl">Skonfiguruj Trening</h1>
+          <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub">Wybierz zakres, format maturalny oraz długość sesji.</p>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-black uppercase text-duoSub mb-1.5">Tryb puli</label>
+            <select onchange="practiceConfig.mode=this.value; renderMain()" class="w-full p-3.5 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder font-extrabold text-sm">
+              <option value="all" ${practiceConfig.mode === 'all' ? 'selected' : ''}>Wszystkie zadania (Miks)</option>
+              <option value="weakest" ${practiceConfig.mode === 'weakest' ? 'selected' : ''}>Najsłabsze czasy (Priorytet)</option>
+              <option value="mistakes" ${practiceConfig.mode === 'mistakes' ? 'selected' : ''}>Bank Błędów (${appState.mistakes.length} zadań)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-black uppercase text-duoSub mb-1.5">Czas gramatyczny</label>
+              <select onchange="practiceConfig.tense=this.value; if(this.value!=='all') practiceConfig.mode='all'; renderMain()" class="w-full p-3.5 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder font-extrabold text-sm">
+                <option value="all" ${practiceConfig.tense === 'all' ? 'selected' : ''}>Wszystkie 12 czasów</option>
+                ${TENSES.map(t => `<option value="${t.id}" ${practiceConfig.tense === t.id ? 'selected' : ''}>${t.name}</option>`).join('')}
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-black uppercase text-duoSub mb-1.5">Format CKE (po 30 zadań)</label>
+              <select onchange="practiceConfig.type=this.value; renderMain()" class="w-full p-3.5 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder font-extrabold text-sm">
+                <option value="all" ${practiceConfig.type === 'all' ? 'selected' : ''}>Wszystkie 4 formaty</option>
+                <option value="mc" ${practiceConfig.type === 'mc' ? 'selected' : ''}>Wybór wielokrotny (30)</option>
+                <option value="cloze" ${practiceConfig.type === 'cloze' ? 'selected' : ''}>Uzupełnianie luk (30)</option>
+                <option value="transform" ${practiceConfig.type === 'transform' ? 'selected' : ''}>Transformacje (30)</option>
+                <option value="translate" ${practiceConfig.type === 'translate' ? 'selected' : ''}>Tłumaczenia PL→EN (30)</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-black uppercase text-duoSub mb-1.5">Długość sesji</label>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${[5, 10, 20].map(len => `
+                <button onclick="playSound('tap'); practiceConfig.length=${len}; renderMain()" class="duo-btn text-sm ${practiceConfig.length === len ? 'duo-btn-blue' : 'duo-btn-ghost'}">${len} pytań</button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+
+        <button onclick="startPracticeSession()" class="duo-btn duo-btn-green w-full text-base py-3.5">
+          🚀 Rozpocznij Lekcję
+        </button>
+      </div>
+    </div>
+  `;
+}
+
+function startPracticeSession() {
+  let pool = [...QUESTIONS];
+  if (practiceConfig.mode === 'mistakes') {
+    pool = pool.filter(q => appState.mistakes.includes(q.id));
+  } else if (practiceConfig.mode === 'weakest') {
+    const weakestIds = [...TENSES]
+      .map(t => ({ id: t.id, m: getTenseStats(t.id).mastery }))
+      .sort((a, b) => a.m - b.m).slice(0, 3).map(x => x.id);
+    pool = pool.filter(q => weakestIds.includes(q.tense));
+  } else if (practiceConfig.tense !== 'all') {
+    pool = pool.filter(q => q.tense === practiceConfig.tense);
+  }
+  if (practiceConfig.type !== 'all') pool = pool.filter(q => q.type === practiceConfig.type);
+
+  if (pool.length === 0) {
+    showToast('Brak zadań dla wybranych filtrów!');
+    practiceInSession = false;
+    renderMain();
+    return;
+  }
+
+  practiceQueue = shuffleArray(pool).slice(0, practiceConfig.length).map(q => ({
+    ...q,
+    _opts: q.type === 'mc' ? shuffleArray(q.options) : null
+  }));
+  practiceIndex = 0;
+  practiceSelectedOpt = null;
+  practiceAnswered = false;
+  practiceSessionStats = { correct: 0, total: 0, combo: 0, xpEarned: 0 };
+  practiceInSession = true;
+  hideFeedbackDrawer();
+  updateGlobalUI();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function exitPracticeSession() {
+  playSound('tap');
+  practiceInSession = false;
+  hideFeedbackDrawer();
+  renderMain();
+}
+
+function renderLessonRunnerView() {
+  const q = practiceQueue[practiceIndex];
+  if (!q) {
+    hideFeedbackDrawer();
+    const pct = practiceSessionStats.total ? Math.round((practiceSessionStats.correct / practiceSessionStats.total) * 100) : 0;
+    return `
+      <div class="animate-view max-w-lg mx-auto text-center duo-card p-8 space-y-6">
+        <div class="text-6xl">🏆</div>
+        <div>
+          <h1 class="font-black text-3xl text-feather">Lekcja ukończona!</h1>
+          <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub mt-1">Świetna robota na drodze do 100% na maturze.</p>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-2xl bg-bee/15 border-2 border-bee">
+            <div class="text-xs font-black uppercase text-beeDark dark:text-bee">Zdobyte XP</div>
+            <div class="font-black text-2xl mt-1">+${practiceSessionStats.xpEarned} XP</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-feather/15 border-2 border-feather">
+            <div class="text-xs font-black uppercase text-featherDark dark:text-feather">Skuteczność</div>
+            <div class="font-black text-2xl mt-1">${pct}% (${practiceSessionStats.correct}/${practiceSessionStats.total})</div>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button onclick="startPracticeSession()" class="duo-btn duo-btn-green flex-1 text-sm">Kolejna sesja</button>
+          <button onclick="exitPracticeSession()" class="duo-btn duo-btn-ghost flex-1 text-sm">Wróć do menu</button>
+        </div>
+      </div>
+    `;
+  }
+
+  const pct = Math.round((practiceIndex / practiceQueue.length) * 100);
+
+  let bodyUI = '';
+  if (q.type === 'mc') {
+    bodyUI = `
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-6">
+        ${q._opts.map((opt, idx) => {
+          const isSel = practiceSelectedOpt === opt;
+          return `
+            <button onclick="selectMcOption('${opt.replace(/'/g, "\\'")}')" ${practiceAnswered ? 'disabled' : ''} class="duo-opt p-4 text-left flex items-center gap-3.5 ${isSel ? 'duo-opt-selected' : ''}">
+              <span class="w-8 h-8 rounded-xl border-2 ${isSel ? 'border-macaw text-macaw' : 'border-duoBorder dark:border-duoDarkBorder text-duoSub'} font-black text-xs flex items-center justify-center shrink-0">${idx + 1}</span>
+              <span class="font-extrabold text-base">${opt}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>
+    `;
+  } else {
+    bodyUI = `
+      <div class="mt-6 space-y-4">
+        ${q.type === 'transform' ? `
+          <div class="p-4 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder space-y-2">
+            <div class="text-xs font-black uppercase text-duoSub">Słowo klucz: <span class="px-2.5 py-0.5 rounded-lg bg-fox/20 text-foxDark dark:text-fox font-mono">${q.keyword}</span></div>
+            <div class="text-base font-extrabold">${q.before} <span class="font-mono text-macaw">________</span> ${q.after}</div>
+          </div>
+        ` : ''}
+        <input id="practice-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="none" ${practiceAnswered ? 'disabled' : ''} placeholder="Wpisz odpowiedź po angielsku..." class="w-full p-4 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder focus:border-macaw focus:outline-none font-mono font-bold text-base" />
+      </div>
+    `;
+  }
+
+  return `
+    <div class="animate-view max-w-3xl mx-auto space-y-6 pb-36">
+      <!-- Lesson Top Progress Bar -->
+      <div class="flex items-center gap-3 sm:gap-4">
+        <button onclick="exitPracticeSession()" class="w-10 h-10 rounded-xl bg-duoBgSoft dark:bg-duoDarkCard border-2 border-duoBorder dark:border-duoDarkBorder font-black text-duoSub hover:text-cardinal transition shrink-0">✕</button>
+        <div class="duo-progress-track flex-1">
+          <div class="duo-progress-fill bg-feather" style="width:${Math.max(5, pct)}%"></div>
+        </div>
+        <div class="font-black text-sm text-fox shrink-0">
+          ${practiceSessionStats.combo >= 2 ? `🔥 ${practiceSessionStats.combo}x` : `${practiceIndex + 1}/${practiceQueue.length}`}
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="duo-card p-5 sm:p-8">
+        <div class="flex items-center justify-between mb-4">
+          <span class="px-3 py-1 rounded-xl bg-macaw/15 text-macawDark dark:text-macaw font-black text-xs uppercase">${getTypeLabel(q.type)}</span>
+          <span class="font-mono text-xs font-bold text-duoSub">#${q.id.toUpperCase()}</span>
+        </div>
+        <h2 class="text-lg sm:text-2xl font-extrabold leading-snug">${q.prompt}</h2>
+        ${bodyUI}
+      </div>
+
+      <!-- Check Button (ukrywany gdy otwarty drawer) -->
+      ${!practiceAnswered ? `
+        <div class="flex justify-end">
+          <button onclick="checkCurrentPractice()" class="duo-btn duo-btn-green w-full sm:w-auto px-10 text-base">
+            Sprawdź
+          </button>
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+function selectMcOption(opt) {
+  if (practiceAnswered) return;
+  playSound('tap');
+  practiceSelectedOpt = opt;
+  renderMain();
+}
+
+function checkCurrentPractice() {
+  if (practiceAnswered) return;
+  const q = practiceQueue[practiceIndex];
+  let userVal = '';
+  if (q.type === 'mc') {
+    if (!practiceSelectedOpt) { showToast('Wybierz jedną z odpowiedzi!'); return; }
+    userVal = practiceSelectedOpt;
+  } else {
+    const inp = document.getElementById('practice-input');
+    if (!inp || !inp.value.trim()) { showToast('Wpisz swoją odpowiedź!'); return; }
+    userVal = inp.value;
+  }
+
+  practiceAnswered = true;
+  touchStreak();
+
+  const ok = checkUserAnswer(userVal, q.answer);
+  const tenseObj = TENSES.find(t => t.id === q.tense);
+
+  if (!appState.stats[q.tense]) appState.stats[q.tense] = { correct: 0, total: 0 };
+  appState.stats[q.tense].total += 1;
+  practiceSessionStats.total += 1;
+
+  if (ok) {
+    playSound('correct');
+    appState.stats[q.tense].correct += 1;
+    practiceSessionStats.correct += 1;
+    practiceSessionStats.combo += 1;
+    const gain = 10 + (practiceSessionStats.combo >= 3 ? 5 : 0);
+    appState.xp += gain;
+    practiceSessionStats.xpEarned += gain;
+    if (!appState.solvedIds.includes(q.id)) appState.solvedIds.push(q.id);
+    appState.mistakes = appState.mistakes.filter(id => id !== q.id);
+  } else {
+    playSound('wrong');
+    practiceSessionStats.combo = 0;
+    if (!appState.mistakes.includes(q.id)) appState.mistakes.push(q.id);
+  }
+  saveState();
+  renderMain();
+  showFeedbackDrawer(ok, q, tenseObj);
+}
+
+function showFeedbackDrawer(ok, q, tenseObj) {
+  const drawer = document.getElementById('feedback-drawer');
+  const inner = document.getElementById('feedback-drawer-inner');
+  const correctDisplay = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+
+  drawer.className = `fixed bottom-0 left-0 right-0 z-50 border-t-2 pb-safe animate-drawer ${
+    ok
+      ? 'bg-[#D7FFB8] dark:bg-[#1A2F1B] border-feather'
+      : 'bg-[#FFDFE0] dark:bg-[#311A1E] border-cardinal'
+  }`;
+
+  inner.innerHTML = `
+    <div class="flex items-start gap-3.5">
+      <div class="w-11 h-11 rounded-2xl shrink-0 flex items-center justify-center font-black text-xl text-white ${ok ? 'bg-feather' : 'bg-cardinal'}">
+        ${ok ? '✓' : '✕'}
+      </div>
+      <div class="space-y-1">
+        <div class="font-black text-lg ${ok ? 'text-featherDark dark:text-feather' : 'text-cardinalDark dark:text-cardinal'}">
+          ${ok ? 'Świetnie! +10 XP' : 'Niepoprawnie — zapisano w Banku Błędów'}
+        </div>
+        ${!ok ? `<div class="text-sm font-extrabold">Poprawna odpowiedź: <span class="font-mono underline">${correctDisplay}</span></div>` : ''}
+        <div class="text-xs font-bold opacity-85"><span class="uppercase font-black">${tenseObj.name}:</span> ${q.explanation}</div>
+      </div>
+    </div>
+    <button onclick="nextPracticeQuestion()" class="duo-btn ${ok ? 'duo-btn-green' : 'duo-btn-red'} w-full sm:w-auto px-8 text-sm shrink-0">
+      ${ok ? 'Dalej' : 'Rozumiem'}
+    </button>
+  `;
+  drawer.classList.remove('hidden');
+}
+
+function nextPracticeQuestion() {
+  playSound('tap');
+  hideFeedbackDrawer();
+  practiceIndex++;
+  practiceSelectedOpt = null;
+  practiceAnswered = false;
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  setTimeout(() => {
+    const inp = document.getElementById('practice-input');
+    if (inp) inp.focus();
+  }, 60);
+}
+
+/* --- 5. SYMULATOR MATURY (20 ZADAŃ, 15 MIN) --- */
+function startExam() {
+  playSound('tap');
+  examQuestions = shuffleArray(QUESTIONS).slice(0, 20).map(q => ({ ...q, _opts: q.type === 'mc' ? shuffleArray(q.options) : null }));
+  examAnswers = {};
+  examSecondsLeft = 900;
+  examActive = true;
+  examFinished = false;
+  clearInterval(examTimerInterval);
+  examTimerInterval = setInterval(() => {
+    examSecondsLeft--;
+    const el = document.getElementById('exam-timer');
+    if (el) el.textContent = formatTime(examSecondsLeft);
+    if (examSecondsLeft <= 0) finishExam();
+  }, 1000);
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function formatTime(sec) {
+  return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
+}
+
+function finishExam() {
+  clearInterval(examTimerInterval);
+  examActive = false;
+  examFinished = true;
+  touchStreak();
+
+  let score = 0;
+  examQuestions.forEach((q, idx) => {
+    const ok = checkUserAnswer(examAnswers[idx] || '', q.answer);
+    if (!appState.stats[q.tense]) appState.stats[q.tense] = { correct: 0, total: 0 };
+    appState.stats[q.tense].total += 1;
+    if (ok) {
+      score++;
+      appState.stats[q.tense].correct += 1;
+      if (!appState.solvedIds.includes(q.id)) appState.solvedIds.push(q.id);
+    } else {
+      if (!appState.mistakes.includes(q.id)) appState.mistakes.push(q.id);
+    }
+  });
+
+  const percent = Math.round((score / examQuestions.length) * 100);
+  appState.xp += score * 10;
+  appState.examHistory.unshift({ date: new Date().toLocaleDateString('pl-PL'), score, total: 20, percent });
+  appState.examHistory = appState.examHistory.slice(0, 8);
+  playSound(percent >= 60 ? 'correct' : 'wrong');
+  saveState();
+  renderMain();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderExamView() {
+  if (!examActive && !examFinished) {
+    return `
+      <div class="animate-view max-w-xl mx-auto space-y-5">
+        <div class="duo-card p-6 sm:p-8 text-center space-y-4">
+          <div class="text-5xl">⏱️</div>
+          <span class="inline-block px-3 py-1 rounded-xl bg-cardinal/15 text-cardinal font-black text-xs uppercase">Tryb Egzaminacyjny CKE</span>
+          <h1 class="font-black text-2xl sm:text-3xl">Symulator Matury</h1>
+          <p class="text-sm font-bold text-duoSub dark:text-duoDarkSub">20 losowych zadań mieszanych ze wszystkich 4 formatów CKE. Masz dokładnie <strong>15 minut</strong> i zero podpowiedzi w trakcie.</p>
+          <button onclick="startExam()" class="duo-btn duo-btn-green w-full sm:w-auto px-10 text-base">Rozpocznij Egzamin</button>
+        </div>
+        ${appState.examHistory.length ? `
+          <div class="duo-card p-5 space-y-3">
+            <h2 class="font-black text-base">Historia egzaminów</h2>
+            ${appState.examHistory.map(h => `
+              <div class="flex items-center justify-between p-3 rounded-xl bg-duoBgSoft dark:bg-duoDarkBg font-bold text-sm">
+                <span class="font-mono text-xs text-duoSub">${h.date}</span>
+                <span>${h.score}/${h.total} pkt</span>
+                <span class="font-black ${h.percent >= 80 ? 'text-feather' : h.percent >= 50 ? 'text-fox' : 'text-cardinal'}">${h.percent}%</span>
+              </div>
+            `).join('')}
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  if (examFinished) {
+    let score = 0;
+    const rows = examQuestions.map((q, idx) => {
+      const val = examAnswers[idx] || '';
+      const ok = checkUserAnswer(val, q.answer);
+      if (ok) score++;
+      const corr = Array.isArray(q.answer) ? q.answer[0] : q.answer;
+      return `
+        <details class="duo-card p-4 ${ok ? 'border-feather' : 'border-cardinal'}">
+          <summary class="cursor-pointer flex items-center justify-between text-xs font-black uppercase">
+            <span class="${ok ? 'text-feather' : 'text-cardinal'}">#${idx + 1} ${ok ? '✓ POPRAWNIE' : '✕ BŁĄD'}</span>
+            <span class="font-mono text-duoSub">${TENSES.find(t => t.id === q.tense).code} • ${getTypeLabel(q.type)}</span>
+          </summary>
+          <div class="mt-3 pt-3 border-t-2 border-duoBorder dark:border-duoDarkBorder text-sm space-y-1.5">
+            <p class="font-extrabold">${q.prompt}</p>
+            <div>Twoja odp.: <span class="font-mono font-bold">${val || '(brak)'}</span></div>
+            ${!ok ? `<div>Poprawna: <span class="font-mono font-bold text-feather">${corr}</span></div>` : ''}
+            <p class="text-xs font-bold text-duoSub">${q.explanation}</p>
+          </div>
+        </details>
+      `;
+    }).join('');
+
+    const pct = Math.round((score / 20) * 100);
+    return `
+      <div class="animate-view space-y-5">
+        <div class="duo-card p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-black uppercase text-macaw">Raport Maturalny</span>
+            <h1 class="font-black text-3xl mt-1">Wynik: ${pct}% (${score}/20)</h1>
+            <p class="text-sm font-bold text-duoSub mt-1">${pct >= 85 ? 'Poziom C1 — Wzorowa gotowość!' : pct >= 60 ? 'Poziom B2+ — Solidny wynik!' : 'Wymaga powtórki — sprawdź Bank Błędów.'}</p>
+          </div>
+          <button onclick="startExam()" class="duo-btn duo-btn-green w-full sm:w-auto px-6 text-sm">Nowy Egzamin</button>
+        </div>
+        <div class="space-y-3">${rows}</div>
+      </div>
+    `;
+  }
+
+  const answeredCount = Object.values(examAnswers).filter(v => v && v.trim()).length;
+  return `
+    <div class="animate-view space-y-4">
+      <div class="sticky top-16 z-20 duo-card p-3.5 flex items-center justify-between gap-3">
+        <div class="font-extrabold text-sm">Odpowiedzi: <span class="text-macaw">${answeredCount}/20</span></div>
+        <div class="flex items-center gap-3">
+          <span id="exam-timer" class="font-mono font-black text-base text-cardinal">${formatTime(examSecondsLeft)}</span>
+          <button onclick="finishExam()" class="duo-btn duo-btn-green px-4 text-xs min-h-[40px]">Zakończ</button>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        ${examQuestions.map((q, idx) => `
+          <div class="duo-card p-5 space-y-3">
+            <div class="flex justify-between text-xs font-black uppercase text-duoSub">
+              <span class="text-macaw">Zadanie ${idx + 1}/20</span>
+              <span>${getTypeLabel(q.type)}</span>
+            </div>
+            <p class="text-base font-extrabold">${q.prompt}</p>
+            ${q.type === 'mc' ? `
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                ${q._opts.map(opt => `
+                  <label class="duo-opt flex items-center gap-3 p-3.5 text-sm font-bold">
+                    <input type="radio" name="eq-${idx}" value="${opt.replace(/"/g, '&quot;')}" onchange="examAnswers[${idx}]=this.value" class="accent-macaw w-4 h-4"/>
+                    <span>${opt}</span>
+                  </label>
+                `).join('')}
+              </div>
+            ` : `
+              ${q.type === 'transform' ? `<div class="text-xs font-mono font-bold text-duoSub">Klucz: <strong class="text-fox">${q.keyword}</strong> | ${q.before} ____ ${q.after}</div>` : ''}
+              <input type="text" oninput="examAnswers[${idx}]=this.value" placeholder="Wpisz odpowiedź..." class="w-full p-3.5 rounded-2xl bg-duoBgSoft dark:bg-duoDarkBg border-2 border-duoBorder dark:border-duoDarkBorder font-mono font-bold"/>
+            `}
+          </div>
+        `).join('')}
+      </div>
+
+      <button onclick="finishExam()" class="duo-btn duo-btn-green w-full text-base py-4">Zakończ egzamin i sprawdź wynik</button>
+    </div>
+  `;
+}
+
+/* ============================================================================
+   10. MODALE PWA (POBIERANIE index.html, IKONA 512x512, BACKUP JSON) & RESET
+   ============================================================================ */
+function openPwaModal() {
+  playSound('tap');
+  const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  const badge = document.getElementById('pwa-status-badge');
+  badge.innerHTML = isStandalone
+    ? `<span class="w-2.5 h-2.5 rounded-full bg-feather"></span> Zainstalowana aplikacja (Fullscreen)`
+    : `<span class="w-2.5 h-2.5 rounded-full bg-fox"></span> Tryb przeglądarki`;
+  const m = document.getElementById('pwa-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closePwaModal() {
+  const m = document.getElementById('pwa-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+function switchGuideTab(os) {
+  const isIos = os === 'ios';
+  document.getElementById('guide-content-ios').classList.toggle('hidden', !isIos);
+  document.getElementById('guide-content-android').classList.toggle('hidden', isIos);
+  document.getElementById('guide-tab-ios').className = `py-3 text-xs uppercase border-b-4 ${isIos ? 'font-black border-macaw text-macaw' : 'font-extrabold border-transparent text-duoSub'}`;
+  document.getElementById('guide-tab-android').className = `py-3 text-xs uppercase border-b-4 ${!isIos ? 'font-black border-macaw text-macaw' : 'font-extrabold border-transparent text-duoSub'}`;
+}
+
+function downloadStandaloneHtml() {
+  try {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('[data-pwa-dynamic="true"]').forEach(el => el.remove());
+    ['#pwa-modal', '#reset-modal', '#toast', '#feedback-drawer'].forEach(sel => {
+      const el = clone.querySelector(sel);
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    });
+    const main = clone.querySelector('#main-content');
+    if (main) main.innerHTML = '';
+
+    const htmlStr = '<!DOCTYPE html>\n' + clone.outerHTML;
+    const blob = new Blob([htmlStr], { type: 'text/html;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'index.html';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showToast('Pobrano gotowy plik index.html!');
+  } catch (e) {
+    showToast('Błąd generowania pliku.');
+  }
+}
+
+function downloadIconPng() {
+  if (!generatedIcon512) return;
+  const a = document.createElement('a');
+  a.href = generatedIcon512;
+  a.download = 'tense-arch-icon-512.png';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('Pobrano ikonkę PNG (512×512)!');
+}
+
+function exportProgressJson() {
+  const json = JSON.stringify(appState);
+  const ta = document.createElement('textarea');
+  ta.value = json;
+  document.body.appendChild(ta);
+  ta.select();
+  try {
+    document.execCommand('copy');
+    showToast('Skopiowano kod postępu do schowka!');
+  } catch (e) {
+    showToast('Błąd kopiowania.');
+  }
+  document.body.removeChild(ta);
+}
+
+function toggleImportBox() {
+  document.getElementById('import-box').classList.toggle('hidden');
+}
+
+function importProgressJson() {
+  try {
+    const raw = document.getElementById('import-json-input').value.trim();
+    const parsed = JSON.parse(raw);
+    if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.solvedIds)) {
+      showToast('Nieprawidłowy format kodu JSON.');
+      return;
+    }
+    appState = { ...JSON.parse(JSON.stringify(defaultState)), ...parsed };
+    saveState();
+    applyTheme();
+    closePwaModal();
+    renderMain();
+    showToast('Postępy zostały przywrócone!');
+  } catch (e) {
+    showToast('Błąd odczytu JSON.');
+  }
+}
+
+function openResetModal() {
+  const m = document.getElementById('reset-modal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeResetModal() {
+  const m = document.getElementById('reset-modal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+function confirmResetProgress() {
+  const t = appState.theme;
+  const s = appState.sound;
+  appState = JSON.parse(JSON.stringify(defaultState));
+  appState.theme = t;
+  appState.sound = s;
+  saveState();
+  closeResetModal();
+  showToast('Wyczyszczono wszystkie postępy.');
+  navigate('dashboard');
+}
+
+/* ============================================================================
+   11. SKRÓTY KLAWISZOWE (1-4 dla opcji, Enter dla Sprawdź -> Dalej)
+   ============================================================================ */
+document.addEventListener('keydown', (e) => {
+  if (currentView !== 'practice' || !practiceInSession) return;
+  const q = practiceQueue[practiceIndex];
+  if (!q) return;
+
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    if (practiceAnswered) nextPracticeQuestion();
+    else checkCurrentPractice();
+  } else if (!practiceAnswered && q.type === 'mc' && ['1', '2', '3', '4'].includes(e.key)) {
+    const idx = parseInt(e.key, 10) - 1;
+    if (q._opts && q._opts[idx]) selectMcOption(q._opts[idx]);
+  }
+});
+
+window.onload = function () {
+  initPwaAssets();
+  applyTheme();
+  updateGlobalUI();
+  renderMain();
+};
+</script>
+</body>
+</html>
